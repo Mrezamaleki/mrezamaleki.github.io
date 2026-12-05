@@ -17,6 +17,3 @@ I am a postdoctoral fellow at [Toronto Metropolitan University](https://www.toro
 - Our paper [CEAR: Certified Ensemble Adversarial Robustness in DNNs](/publications/2025-05-01-cear-certified-ensemble-adversarial-robustness/) was published at **Canadian AI 2026**.
 - I completed my **Ph.D. in May 2026** and began my postdoctoral fellowship at TMU in **June 2026**.
 
-Explore my [research](/portfolio/), [publications](/publications/), [experience](/experience/), and [CV](/cv/).
-
-[Academic Email](mailto:mohammadreza1.maleki@torontomu.ca) · [Personal Email](mailto:mrezamaleki1374@gmail.com) · [LinkedIn](https://linkedin.com/in/mreza-maleki) · [GitHub](https://github.com/Mrezamaleki)
