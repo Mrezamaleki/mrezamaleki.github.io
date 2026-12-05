@@ -17,16 +17,14 @@
   <div class="author__content">
     <h3 class="author__name">{{ author.name }}</h3>
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-    {% if author.bio %}<p class="author__bio">{{ author.bio | remove: '<br>Vector Faculty Affiliate Researcher' | remove: 'Vector Faculty Affiliate Researcher' }}</p>{% endif %}
+    {% if author.bio %}<p class="author__bio" style="margin-bottom:0; line-height:1.45;">{{ author.bio | remove: '<br>Vector Faculty Affiliate Researcher' | remove: 'Vector Faculty Affiliate Researcher' }}</p>{% endif %}
+    {% if author.employer %}<p class="author__affiliation" style="margin:0; line-height:1.45;">{{ author.employer }}</p>{% endif %}
   </div>
 
   <div class="author__urls-wrapper">
     <button class="btn btn--inverse">Follow</button>
-    <ul class="author__urls social-icons author-icon-grid">
+    <ul class="author__urls social-icons author-icon-grid" style="border-top:0; padding-top:0; margin-top:0.35rem;">
       <!-- Font Awesome icons / Biographic information  -->
-      {% if author.employer %}
-        <li class="author__desktop">{{ author.employer }}</li>
-      {% endif %}
       {% if author.uri %}
         <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link icon-pad-right" aria-hidden="true"></i>{{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>
       {% endif %}
