@@ -129,3 +129,13 @@ button, input, select, textarea,
 }
 
 /* Republish homepage portrait and introduction alignment. */
+
+/* Override theme sticky sidebar offsets on the homepage. */
+@media (min-width:1024px) {
+  #main.home-layout {display:grid; grid-template-columns:230px minmax(0,1fr); gap:48px; align-items:start;}
+  #main.home-layout > .sidebar.sticky {position:relative !important; top:auto !important; transform:none !important; margin:0 !important; padding:0 !important; height:auto !important; align-self:start;}
+  #main.home-layout > .page {margin:0 !important; padding:0 !important; align-self:start;}
+  #main.home-layout .author__avatar {margin-top:0 !important; padding-top:0 !important;}
+  #main.home-layout .page__inner-wrap > header {display:none;}
+  #main.home-layout .page__inner-wrap, #main.home-layout .page__content, #main.home-layout .page__content > p:first-child {margin-top:0 !important; padding-top:0 !important;}
+}
