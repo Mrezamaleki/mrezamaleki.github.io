@@ -1,12 +1,12 @@
 main:
-  - title: "CV"
-    url: /cv/
-    persist: true
-  - title: "Papers"
-    url: /publications/
   - title: "Research"
     url: /portfolio/
   - title: "Experience"
     url: /experience/
+  - title: "Papers"
+    url: /publications/
+  - title: "CV"
+    url: /cv/
+    persist: true
   - title: "Talks"
     url: /talks/
