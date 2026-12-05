@@ -239,7 +239,7 @@
     }
 
     .masthead__menu-item--lg a {
-      padding-inline-start: 0;
+      padding-inline: 0 0.2rem;
       font-size: $entry-title-size;
       font-weight: 700;
 
@@ -259,6 +259,16 @@
       height: 2.25rem;
       padding: 0;
       cursor: pointer;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .visible-links .masthead__menu-item--lg {
+      white-space: normal;
+    }
+
+    .visible-links #theme-toggle a {
+      width: 2rem;
     }
   }
 

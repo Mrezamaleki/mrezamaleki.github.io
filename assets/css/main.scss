@@ -83,6 +83,21 @@ button, input, select, textarea,
 .sidebar .author-icon-grid > li.author-icon-link a {justify-content:flex-start; width:1.5rem; height:1.8rem;}
 .sidebar .author-icon-grid > li.author-icon-link i {width:1.25em; text-align:left; font-size:1.1rem;}
 
+.author__urls-wrapper .author__contact-toggle {
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--site-accent);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--site-accent);
+  font-size: $secondary-text-size;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--site-accent-soft);
+  }
+}
+
 /* Center the complete page composition rather than reserving an empty right column. */
 .masthead__inner-wrap {max-width:1120px; margin-inline:auto;}
 #main {max-width:1120px; margin-inline:auto; box-sizing:border-box;}
