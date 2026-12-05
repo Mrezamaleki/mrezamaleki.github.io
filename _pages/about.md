@@ -45,23 +45,18 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 {% endcapture %}
 
 {% capture home_mentorship %}
-### Research Mentorship
 - **[Rushendra Sidibomma](https://rushendra10.github.io/)** — Assisted with research supervision during his 2023 Mitacs Globalink internship at the Trustworthy AI Lab and continued collaborating through 2025 on certified robustness and scalable, cascading neural-network verification. Coauthor of a paper published at SaTML 2026; also collaborating on a manuscript planned for submission to AISTATS 2027.
 - **Daniel Sadig** — Assisted with supervision of his M.A.Sc. research in Computer Engineering at Toronto Metropolitan University on machine-learning robustness and probabilistic certified robustness. Coauthor of a paper published at Canadian AI 2026 and the CoRe-CROWN manuscript under review at AAAI 2027; also collaborating on a manuscript planned for submission to AISTATS 2027. Graduated in Summer 2026.
 - **Hao Luo** — Assisted with supervision of his M.Eng. research in Computer Engineering at Toronto Metropolitan University on machine-learning robustness and certified robustness; graduated in 2024.
 {% endcapture %}
 
 {% capture home_service %}
-### Academic and Professional Service
-
 - **Invited Reviewer**, *Machine Learning* (Springer Nature), 2026.
 - **Invited Reviewer**, 18th Asian Conference on Machine Learning (ACML), 2026.
 
 {% endcapture %}
 
 {% capture home_awards %}
-### Honors and Awards
-
 - **TMU Graduate Fellowship**, 2023–2025.
 - **Graduate Development Award**, 2021–2024.
 - **FEAS Graduate Funding**, 2021–2023.
