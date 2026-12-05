@@ -1,4 +1,7 @@
 main:
+  - title: "CV"
+    url: /cv/
+    persist: true
   - title: "Publications"
     url: /publications/
   - title: "Research"
@@ -11,5 +14,3 @@ main:
     url: /teaching/
   - title: "Service & Awards"
     url: /service-awards/
-  - title: "CV"
-    url: /cv/

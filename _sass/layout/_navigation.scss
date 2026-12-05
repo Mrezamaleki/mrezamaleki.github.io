@@ -179,8 +179,12 @@
 
   a {
     display: block;
-    margin: 0 1rem;
+    margin: 0 0.4rem;
     padding: 0.5rem 0;
+
+    @include breakpoint($medium) {
+      margin: 0 0.6rem;
+    }
     color: var(--global-masthead-link-color);
     text-decoration: none;
 
@@ -211,7 +215,7 @@
 
       &:first-child {
         font-weight: bold;
-        text-wrap: wrap;
+        white-space: normal;
 
         a {
           margin-left: 0;

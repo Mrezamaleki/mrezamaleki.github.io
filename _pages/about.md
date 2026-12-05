@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I am a postdoctoral fellow at [Toronto Metropolitan University](https://www.torontomu.ca/) with [Reza Samavi](https://www.ee.torontomu.ca/~samavi/), and a Vector Faculty Affiliate Researcher. Previously, I was a doctoral researcher in the Trustworthy AI Research Lab at TMU. I received my Ph.D. in Computer Systems Engineering from TMU in 2026, advised by [Reza Samavi](https://www.ee.torontomu.ca/~samavi/). My [research](/portfolio/) uses tools from statistics and optimization to build safe and trustworthy AI, with a focus on certified robustness, neural-network verification, and sequential change detection.
+I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https://www.ee.torontomu.ca/~samavi/research.html) at [Toronto Metropolitan University](https://www.torontomu.ca/) and a Vector Faculty Affiliate Researcher. Previously, I was a doctoral researcher in the same lab. I received my Ph.D. in Computer Systems Engineering from TMU in 2026, advised by [Reza Samavi](https://www.ee.torontomu.ca/~samavi/). My [research](/portfolio/) uses tools from statistics and optimization to build safe and trustworthy AI, with a focus on certified robustness, neural-network verification, and sequential change detection.
 
 ## Highlights
 
