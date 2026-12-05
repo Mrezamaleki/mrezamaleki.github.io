@@ -10,37 +10,37 @@ redirect_from:
 I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https://www.ee.torontomu.ca/~samavi/research.html) at [Toronto Metropolitan University](https://www.torontomu.ca/) and a Vector Faculty Affiliate Researcher. Previously, I was a doctoral researcher in the same lab. I received my Ph.D. in Computer Systems Engineering from TMU in 2026, advised by [Reza Samavi](https://www.ee.torontomu.ca/~samavi/). My [research](/portfolio/) uses tools from statistics and optimization to build safe and trustworthy AI, with a focus on certified robustness, neural-network verification, and sequential change detection.
 
 {% capture home_highlights %}
-- Our paper on [cascading robustness verification](/publications/2025-02-06-cascading-robustness-verification/) was accepted at **IEEE SaTML 2026**.
-- Our paper [CEAR: Certified Ensemble Adversarial Robustness in DNNs](/publications/2025-05-01-cear-certified-ensemble-adversarial-robustness/) was published at **Canadian AI 2026**.
-- I completed my **Ph.D. in Computer Systems Engineering** at Toronto Metropolitan University in **May 2026**.
-- I began my **postdoctoral fellowship** at Toronto Metropolitan University’s Trustworthy AI Research Lab in **June 2026**.
-- I joined **ParagraphAI** as Head of Product & Data in **June 2026**.
-- I completed my role at **ParagraphAI** in **September 2026**.
 - I began a **Mitacs Accelerate** research project on independent settlement verifiers with Toronto Metropolitan University and jamais51 Technologies in **December 2026**.
+- I completed my role at **ParagraphAI** in **September 2026**.
+- I joined **ParagraphAI** as Head of Product & Data in **June 2026**.
+- I began my **postdoctoral fellowship** at Toronto Metropolitan University’s Trustworthy AI Research Lab in **June 2026**.
+- I completed my **Ph.D. in Computer Systems Engineering** at Toronto Metropolitan University in **May 2026**.
+- Our paper [CEAR: Certified Ensemble Adversarial Robustness in DNNs](/publications/2025-05-01-cear-certified-ensemble-adversarial-robustness/) was published at **Canadian AI 2026**.
+- Our paper on [cascading robustness verification](/publications/2025-02-06-cascading-robustness-verification/) was accepted at **IEEE SaTML 2026**.
 {% endcapture %}
 
 {% capture home_teaching %}
 ### Course Instructor
-- **ELE 202 — Electric Circuit Analysis**, Toronto Metropolitan University, Winter 2025.
+- ELE 202 — Electric Circuit Analysis, Toronto Metropolitan University, Winter 2025.
 
 
 
 ### Course Graduate Assistant · Toronto Metropolitan University
-- **MTH 410 — Statistics**, Winter 2026.
-- **MTH 380 — Probability and Statistics I**, Fall and Winter 2023.
-- **MTH 312 — Differential Equations and Vector Calculus**, Fall 2024.
-- **MTH 110 — Discrete Mathematics I**, Fall 2024.
-- **ELE 504 — Electronic Circuits II**, Fall 2024.
-- **ELE 404 — Electronic Circuits I**, 2022–2026.
-- **ELE 302 — Electric Network**, 2021–2025.
-- **ELE 202 — Electric Circuit Analysis**, 2022–2026.
+- MTH 410 — Statistics, Winter 2026.
+- MTH 380 — Probability and Statistics I, Fall and Winter 2023.
+- MTH 312 — Differential Equations and Vector Calculus, Fall 2024.
+- MTH 110 — Discrete Mathematics I, Fall 2024.
+- ELE 504 — Electronic Circuits II, Fall 2024.
+- ELE 404 — Electronic Circuits I, 2022–2026.
+- ELE 302 — Electric Network, 2021–2026.
+- ELE 202 — Electric Circuit Analysis, 2022–2026.
 
 
 
 ### Course Graduate Assistant · University of Tehran
-- **Electronics III**, Fall 2018.
-- **Electronics II**, 2018–2019.
-- **Data Converters**, Spring 2019.
+- Electronics III, Fall 2018.
+- Electronics II, 2018–2019.
+- Data Converters, Spring 2019.
 
 
 
@@ -53,10 +53,9 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 {% endcapture %}
 
 {% capture home_service %}
-- **Invited Reviewer**, *Machine Learning* (Springer Nature), 2026.
-- **Invited Reviewer**, 18th Asian Conference on Machine Learning (ACML), 2026.
-- **Reviewer**, IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2027.
-
+- Reviewer, IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2027.
+- Reviewer, 18th Asian Conference on Machine Learning (ACML), 2026.
+- Reviewer, *Machine Learning* (Springer Nature), 2026.
 {% endcapture %}
 
 {% capture home_awards %}
