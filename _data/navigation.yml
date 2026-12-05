@@ -6,8 +6,7 @@ main:
   - title: "Papers"
     url: /publications/
   - title: "CV"
-    url: /cv/
-    persist: true
+    url: /files/Mohammadreza-Maleki-CV.pdf
   - title: "Talks"
     url: /talks/
 
