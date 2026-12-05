@@ -90,3 +90,19 @@ button, input, select, textarea,
 .sidebar .author__urls.author-icon-grid {grid-template-columns:repeat(5, 1.5rem); justify-content:start; column-gap:.65rem; padding-left:0; padding-right:0; margin-left:0;}
 .sidebar .author-icon-grid > li.author-icon-link a {justify-content:flex-start; width:1.5rem; height:1.8rem;}
 .sidebar .author-icon-grid > li.author-icon-link i {width:1.25em; text-align:left; font-size:1.1rem;}
+
+/* Center the complete page composition rather than reserving an empty right column. */
+.masthead__inner-wrap {max-width:1120px; margin-inline:auto;}
+#main {max-width:1120px; margin-inline:auto; box-sizing:border-box;}
+@media (min-width:1024px) {
+  #main:has(> .sidebar):has(> .page) {display:grid; grid-template-columns:230px minmax(0,1fr); gap:48px; align-items:start; padding-inline:24px;}
+  #main:has(> .sidebar):has(> .page)::after, #main:has(> .sidebar):has(> .page)::before {display:none;}
+  #main > .sidebar {position:static; float:none; width:100%; max-width:none; height:auto; padding:0; margin:0; overflow:visible;}
+  #main > .page {float:none; width:100%; margin:0; padding:0; min-width:0;}
+  .sidebar .author__avatar {text-align:center;}
+  .sidebar .author__content, .sidebar .author__bio, .sidebar .author__affiliation {text-align:center;}
+  .sidebar .author__urls.author-icon-grid {justify-content:center;}
+  .sidebar .author-icon-grid > li.author-icon-link a {justify-content:center;}
+  .sidebar .author-icon-grid > li.author-icon-link i {text-align:center;}
+}
+.page__content .home-switcher {margin-top:1.4rem;}
