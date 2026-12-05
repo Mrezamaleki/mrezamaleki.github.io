@@ -65,3 +65,11 @@ button, input, select, textarea,
 .author__urls li {
   line-height: 1.6;
 }
+
+/* Compact profile contact icons, with accessible labels. */
+.author__urls.author-icon-grid {display:grid; grid-template-columns:repeat(3, 2.6rem); gap:.25rem .45rem;}
+.author-icon-grid > li:not(.author-icon-link) {grid-column:1 / -1;}
+.author-icon-grid > li.author-icon-link {margin:0; padding:0;}
+.author-icon-grid > li.author-icon-link a {display:flex; align-items:center; justify-content:center; width:2.6rem; height:2.2rem; padding:0; font-size:1.2rem;}
+.author-icon-grid > li.author-icon-link i {padding:0; margin:0;}
+@media (max-width: 924px) { .author__urls.author-icon-grid:not(.is--visible) {display:none;} }
