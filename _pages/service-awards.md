@@ -9,6 +9,7 @@ author_profile: true
 
 - **Invited Reviewer**, *Machine Learning* (Springer Nature), 2026.
 - **Invited Reviewer**, 18th Asian Conference on Machine Learning (ACML), 2026.
+- **Reviewer**, IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2027.
 
 ## Honors and Awards
 
