@@ -174,7 +174,9 @@
 
 .greedy-nav {
   position: relative;
-  min-width: 250px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   background: var(--global-bg-color);
 
   a {
@@ -194,9 +196,8 @@
   }
 
   button {
-    position: absolute;
+    grid-area: 1 / 2;
     height: 2.5rem;
-    right: 0;
     padding: 0 0.5rem;
     border: 0;
     outline: none;
@@ -207,6 +208,8 @@
   }
 
   .visible-links {
+    grid-area: 1 / 1;
+    justify-self: start;
     display: table;
 
     li {
