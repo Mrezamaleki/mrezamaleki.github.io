@@ -72,12 +72,14 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 <input class="home-choice" type="radio" name="home-section" id="home-mentorship">
 <input class="home-choice" type="radio" name="home-section" id="home-service">
 <input class="home-choice" type="radio" name="home-section" id="home-awards">
+<input class="home-choice" type="radio" name="home-section" id="home-talks">
 <div class="home-tabs">
 <label for="home-highlights">Highlights</label>
 <label for="home-teaching">Teaching</label>
 <label for="home-mentorship">Mentorship</label>
 <label for="home-service">Service</label>
 <label for="home-awards">Awards</label>
+<label for="home-talks">Talks</label>
 </div>
 <div class="home-panel-frame">
 <div class="home-panel highlights-panel">{{ home_highlights | markdownify }}</div>
@@ -85,20 +87,41 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 <div class="home-panel mentorship-panel">{{ home_mentorship | markdownify }}</div>
 <div class="home-panel service-panel">{{ home_service | markdownify }}</div>
 <div class="home-panel awards-panel">{{ home_awards | markdownify }}</div>
+<div class="home-panel talks-panel">
+{% assign home_talks = site.talks | sort: "date" | reverse %}
+{% for talk in home_talks %}
+  <article class="talk-entry">
+    <h3 class="talk-entry__title">{{ talk.title | escape }}</h3>
+    <p class="talk-entry__venue">{{ talk.venue | escape }}</p>
+    <p class="talk-entry__meta">{{ talk.type | escape }} · {{ talk.month | escape }} {{ talk.year }} · {{ talk.location | escape }}</p>
+    <p class="talk-entry__description">{{ talk.summary | escape }}</p>
+  </article>
+{% endfor %}
 </div>
 </div>
+</div>
+<script>
+  function openTalksFromLink() {
+    if (window.location.hash === '#home-talks') {
+      document.getElementById('home-talks').checked = true;
+    }
+  }
+
+  window.addEventListener('hashchange', openTalksFromLink);
+  openTalksFromLink();
+</script>
 <style>
 .home-switcher {position:relative; margin:1.6rem 0; border:1px solid var(--global-border-color); border-radius:3px; padding:0 1rem; }
 .home-switcher .home-choice {position:absolute; width:1px; height:1px; opacity:0; margin:0; padding:0;}
 .home-switcher .home-tabs {display:flex; flex-wrap:wrap; gap:0 1.2rem; border-bottom:1px solid var(--global-border-color);}
 .home-switcher .home-tabs label {display:block; width:auto; margin:0 0 -1px; padding:.7rem 0; font:inherit; font-weight:600; line-height:1.4; color:var(--global-text-color); opacity:.55; border-bottom:2px solid transparent; cursor:pointer;}
-#home-highlights:checked ~ .home-tabs label[for="home-highlights"], #home-teaching:checked ~ .home-tabs label[for="home-teaching"], #home-service:checked ~ .home-tabs label[for="home-service"], #home-mentorship:checked ~ .home-tabs label[for="home-mentorship"], #home-awards:checked ~ .home-tabs label[for="home-awards"] {opacity:1; border-bottom-color:#f58220;}
-#home-highlights:focus-visible ~ .home-tabs label[for="home-highlights"], #home-teaching:focus-visible ~ .home-tabs label[for="home-teaching"], #home-service:focus-visible ~ .home-tabs label[for="home-service"], #home-mentorship:focus-visible ~ .home-tabs label[for="home-mentorship"], #home-awards:focus-visible ~ .home-tabs label[for="home-awards"] {outline:2px solid currentColor;}
+#home-highlights:checked ~ .home-tabs label[for="home-highlights"], #home-teaching:checked ~ .home-tabs label[for="home-teaching"], #home-service:checked ~ .home-tabs label[for="home-service"], #home-mentorship:checked ~ .home-tabs label[for="home-mentorship"], #home-awards:checked ~ .home-tabs label[for="home-awards"], #home-talks:checked ~ .home-tabs label[for="home-talks"] {opacity:1; border-bottom-color:#f58220;}
+#home-highlights:focus-visible ~ .home-tabs label[for="home-highlights"], #home-teaching:focus-visible ~ .home-tabs label[for="home-teaching"], #home-service:focus-visible ~ .home-tabs label[for="home-service"], #home-mentorship:focus-visible ~ .home-tabs label[for="home-mentorship"], #home-awards:focus-visible ~ .home-tabs label[for="home-awards"], #home-talks:focus-visible ~ .home-tabs label[for="home-talks"] {outline:2px solid currentColor;}
 .home-switcher .home-panel-frame {height:400px; overflow:hidden;}
 .home-switcher .home-panel {display:none; box-sizing:border-box; height:100%; overflow-y:auto; padding:1rem .75rem 1rem 0;}
-#home-highlights:checked ~ .home-panel-frame .highlights-panel, #home-teaching:checked ~ .home-panel-frame .teaching-panel, #home-service:checked ~ .home-panel-frame .service-panel, #home-mentorship:checked ~ .home-panel-frame .mentorship-panel, #home-awards:checked ~ .home-panel-frame .awards-panel {display:block;}
+#home-highlights:checked ~ .home-panel-frame .highlights-panel, #home-teaching:checked ~ .home-panel-frame .teaching-panel, #home-service:checked ~ .home-panel-frame .service-panel, #home-mentorship:checked ~ .home-panel-frame .mentorship-panel, #home-awards:checked ~ .home-panel-frame .awards-panel, #home-talks:checked ~ .home-panel-frame .talks-panel {display:block;}
 .home-switcher .home-panel ul {padding-left:1.2rem; margin-top:0;}
 .home-switcher .home-panel li {margin-bottom:.65rem;}
-.home-switcher .home-panel h3 {font-weight:600; margin:1rem 0 .5rem;}
-.home-switcher .home-panel h3:first-child {margin-top:0;}
+.home-switcher .home-panel > h3 {font-weight:600; margin:1rem 0 .5rem;}
+.home-switcher .home-panel > h3:first-child {margin-top:0;}
 </style>
