@@ -83,3 +83,10 @@ button, input, select, textarea,
 .page__content .home-switcher .home-panel h3 {font-family:inherit; font-size:16px; line-height:1.6;}
 .page__content .home-switcher .home-panel li {margin-bottom:.55rem;}
 .page__content:has(.home-switcher) > p {font-family:$global-font-family; font-size:16px; line-height:1.65;}
+
+/* Align profile text and contact row to the same left edge. */
+.sidebar .author__content {text-align:left; padding-left:0; padding-right:0;}
+.sidebar .author__bio, .sidebar .author__affiliation {font-size:16px; line-height:1.45; text-align:left;}
+.sidebar .author__urls.author-icon-grid {grid-template-columns:repeat(5, 1.5rem); justify-content:start; column-gap:.65rem; padding-left:0; padding-right:0; margin-left:0;}
+.sidebar .author-icon-grid > li.author-icon-link a {justify-content:flex-start; width:1.5rem; height:1.8rem;}
+.sidebar .author-icon-grid > li.author-icon-link i {width:1.25em; text-align:left; font-size:1.1rem;}
