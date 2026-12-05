@@ -65,47 +65,32 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 {% endcapture %}
 
 <div class="home-switcher" markdown="0">
-<div class="home-tabs" role="tablist" aria-label="Academic information">
-<button type="button" role="tab" id="home-tab-0" aria-controls="home-panel-0" aria-selected="true" tabindex="0">Highlights</button>
-<button type="button" role="tab" id="home-tab-1" aria-controls="home-panel-1" aria-selected="false" tabindex="-1">Teaching &amp; Mentorship</button>
-<button type="button" role="tab" id="home-tab-2" aria-controls="home-panel-2" aria-selected="false" tabindex="-1">Service &amp; Awards</button>
+<input class="home-choice" type="radio" name="home-section" id="home-highlights" checked="checked">
+<input class="home-choice" type="radio" name="home-section" id="home-teaching">
+<input class="home-choice" type="radio" name="home-section" id="home-service">
+<div class="home-tabs">
+<label for="home-highlights">Highlights</label>
+<label for="home-teaching">Teaching &amp; Mentorship</label>
+<label for="home-service">Service &amp; Awards</label>
 </div>
 <div class="home-panel-frame">
-<section id="home-panel-0" role="tabpanel" aria-labelledby="home-tab-0" class="home-panel">
-{{ home_highlights | markdownify }}
-</section>
-<section id="home-panel-1" role="tabpanel" aria-labelledby="home-tab-1" class="home-panel" hidden>
-{{ home_teaching | markdownify }}
-</section>
-<section id="home-panel-2" role="tabpanel" aria-labelledby="home-tab-2" class="home-panel" hidden>
-{{ home_service | markdownify }}
-</section>
-<span class="home-scroll-hint" aria-hidden="true" hidden>Scroll for more ↓</span>
+<div class="home-panel highlights-panel">{{ home_highlights | markdownify }}</div>
+<div class="home-panel teaching-panel">{{ home_teaching | markdownify }}</div>
+<div class="home-panel service-panel">{{ home_service | markdownify }}</div>
 </div>
 </div>
 <style>
-.home-tabs {display:flex; flex-wrap:wrap; gap:0 1.2rem; border-bottom:1px solid var(--global-border-color); margin-top:1.6rem;}
-.home-tabs button {font-family:inherit; font-size:1.12rem; font-weight:600; background:none; color:var(--global-text-color); opacity:.55; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; padding:.45rem 0 .65rem; cursor:pointer;}
-.home-tabs button[aria-selected="true"] {opacity:1; border-bottom-color:#f58220;}
-.home-panel-frame {position:relative; border-bottom:1px solid var(--global-border-color);}
-.home-panel {height:400px; overflow-y:auto; padding:1rem 1rem 1.5rem 0; scrollbar-width:auto;}
-.home-panel[hidden], .home-scroll-hint[hidden] {display:none!important;}
-.home-panel ul {padding-left:1.2rem; margin-top:0;}
-.home-panel li {margin-bottom:.65rem;}
-.home-panel h3 {font-family:inherit; font-size:1rem; margin:1rem 0 .5rem;}
-.home-panel h3:first-child {margin-top:0;}
-.home-scroll-hint {position:absolute; right:1.2rem; bottom:.35rem; font-size:.72rem; color:var(--global-text-color); background:var(--global-bg-color); opacity:.8; pointer-events:none; padding:0 .25rem;}
+.home-switcher {position:relative; margin:1.6rem 0; border:1px solid var(--global-border-color); border-radius:3px; padding:0 1rem; }
+.home-switcher .home-choice {position:absolute; width:1px; height:1px; opacity:0; margin:0; padding:0;}
+.home-switcher .home-tabs {display:flex; flex-wrap:wrap; gap:0 1.2rem; border-bottom:1px solid var(--global-border-color);}
+.home-switcher .home-tabs label {display:block; width:auto; margin:0 0 -1px; padding:.7rem 0; font:inherit; font-weight:600; color:var(--global-text-color); opacity:.55; border-bottom:2px solid transparent; cursor:pointer;}
+#home-highlights:checked ~ .home-tabs label[for="home-highlights"], #home-teaching:checked ~ .home-tabs label[for="home-teaching"], #home-service:checked ~ .home-tabs label[for="home-service"] {opacity:1; border-bottom-color:#f58220;}
+#home-highlights:focus-visible ~ .home-tabs label[for="home-highlights"], #home-teaching:focus-visible ~ .home-tabs label[for="home-teaching"], #home-service:focus-visible ~ .home-tabs label[for="home-service"] {outline:2px solid currentColor;}
+.home-switcher .home-panel-frame {height:400px; overflow:hidden;}
+.home-switcher .home-panel {display:none; box-sizing:border-box; height:100%; overflow-y:auto; padding:1rem .75rem 1rem 0;}
+#home-highlights:checked ~ .home-panel-frame .highlights-panel, #home-teaching:checked ~ .home-panel-frame .teaching-panel, #home-service:checked ~ .home-panel-frame .service-panel {display:block;}
+.home-switcher .home-panel ul {padding-left:1.2rem; margin-top:0;}
+.home-switcher .home-panel li {margin-bottom:.65rem;}
+.home-switcher .home-panel h3 {font:inherit; font-weight:600; margin:1rem 0 .5rem;}
+.home-switcher .home-panel h3:first-child {margin-top:0;}
 </style>
-<script>
-(function(){
- var root=document.querySelector('.home-switcher');
- if(!root)return;
- var tabs=Array.from(root.querySelectorAll('[role="tab"]'));
- var panels=Array.from(root.querySelectorAll('[role="tabpanel"]'));
- var hint=root.querySelector('.home-scroll-hint');
- function update(){var p=panels.find(function(x){return !x.hidden;});hint.hidden=!p||p.scrollHeight-p.clientHeight-p.scrollTop<3;}
- function select(i,focus){tabs.forEach(function(t,j){t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;panels[j].hidden=i!==j;});panels[i].scrollTop=0;if(focus)tabs[i].focus();update();}
- tabs.forEach(function(t,i){t.addEventListener('click',function(){select(i,false);});t.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(j>=0){e.preventDefault();select(j,true);}});});
- panels.forEach(function(p){p.addEventListener('scroll',update);});window.addEventListener('resize',update);update();
-})();
-</script>
