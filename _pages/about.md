@@ -53,6 +53,7 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 {% capture home_service %}
 - **Invited Reviewer**, *Machine Learning* (Springer Nature), 2026.
 - **Invited Reviewer**, 18th Asian Conference on Machine Learning (ACML), 2026.
+- **Reviewer**, IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2027.
 
 {% endcapture %}
 
