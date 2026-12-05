@@ -1,17 +1,13 @@
-#main.papers-index,
-#main.experience-index {
+#main.papers-index {
   max-width: 870px;
 }
 
-.papers-index,
-.experience-index {
-  .papers-index__group + .papers-index__group,
-  .experience-index__group + .experience-index__group {
+.papers-index {
+  .papers-index__group + .papers-index__group {
     margin-top: 1.65rem;
   }
 
-  .papers-index__year,
-  .experience-index__heading {
+  .papers-index__year {
     margin: 0 0 0.8rem;
     padding-bottom: 0.3rem;
     border-bottom: 2px solid var(--site-accent);
@@ -21,16 +17,13 @@
 }
 
 .papers-index,
-.experience-index,
 .talks-panel {
   .paper-entry + .paper-entry,
-  .experience-entry + .experience-entry,
   .talk-entry + .talk-entry {
     margin-top: 1.1rem;
   }
 
   .paper-entry__title,
-  .experience-entry__title,
   .talk-entry__title {
     margin: 0 0 0.1rem;
     font-size: $entry-title-size;
@@ -40,8 +33,6 @@
 
   .paper-entry__authors,
   .paper-entry__meta,
-  .experience-entry__organization,
-  .experience-entry__meta,
   .talk-entry__venue,
   .talk-entry__meta {
     margin: 0;
@@ -49,13 +40,11 @@
   }
 
   .paper-entry__authors,
-  .experience-entry__organization,
   .talk-entry__venue {
     font-size: $supporting-text-size;
   }
 
   .paper-entry__meta,
-  .experience-entry__meta,
   .talk-entry__meta {
     font-size: $secondary-text-size;
   }
@@ -86,21 +75,6 @@
     gap: 0.4rem 1rem;
     margin-top: 1.4rem;
     font-size: $secondary-text-size;
-  }
-}
-
-.experience-entry {
-  .experience-entry__project {
-    margin: 0.65rem 0 0;
-  }
-
-  .experience-entry__description {
-    margin: 0.45rem 0 0;
-    padding-inline-start: 1.25rem;
-
-    li + li {
-      margin-top: 0.2rem;
-    }
   }
 }
 
