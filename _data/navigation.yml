@@ -10,3 +10,5 @@ main:
     persist: true
   - title: "Talks"
     url: /talks/
+
+# Primary navigation order
