@@ -15,19 +15,6 @@ layout: default
 {% endif %}
 
 <div id="main" role="main"{% if page.url == "/" %} class="home-layout"{% endif %}>
-  {% if page.url == "/" %}
-  <style>
-  @media (min-width: 1024px) {
-    #main.home-layout {display:grid !important; grid-template-columns:230px minmax(0,1fr); align-items:start !important; gap:48px;}
-    #main.home-layout > .sidebar {position:static !important; inset:auto !important; margin:0 !important; padding:0 !important; height:auto !important; transform:none !important; align-self:start !important;}
-    #main.home-layout > .sidebar > div {margin:0 !important; padding:0 !important;}
-    #main.home-layout .author__avatar {margin-top:0 !important; padding-top:0 !important;}
-    #main.home-layout > article.page {margin:0 !important; padding:0 !important; align-self:start !important;}
-    #main.home-layout .page__inner-wrap > header {display:none !important;}
-    #main.home-layout .page__content {margin:0 !important; padding:0 !important;}
-  }
-  </style>
-  {% endif %}
   {% include sidebar.html %}
 
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">

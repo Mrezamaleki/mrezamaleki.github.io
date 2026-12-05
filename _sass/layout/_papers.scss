@@ -1,12 +1,6 @@
 #main.papers-index,
 #main.experience-index {
-  --index-accent: #984815;
   max-width: 870px;
-}
-
-html[data-theme="dark"] #main.papers-index,
-html[data-theme="dark"] #main.experience-index {
-  --index-accent: #ffbf80;
 }
 
 .papers-index,
@@ -20,7 +14,7 @@ html[data-theme="dark"] #main.experience-index {
   .experience-index__heading {
     margin: 0 0 0.8rem;
     padding-bottom: 0.3rem;
-    border-bottom: 2px solid var(--index-accent);
+    border-bottom: 2px solid var(--site-accent);
     font-size: $type-size-4;
     font-weight: 600;
   }
@@ -71,7 +65,7 @@ html[data-theme="dark"] #main.experience-index {
   .paper-entry__author-highlight,
   .paper-entry__meta a,
   .papers-index__notes a {
-    color: var(--index-accent);
+    color: var(--site-accent);
   }
 
   .paper-entry__meta a {

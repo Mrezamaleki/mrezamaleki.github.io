@@ -48,6 +48,15 @@ $entry-title-size           : 1.0625rem;
 $supporting-text-size       : 0.9375rem;
 $secondary-text-size        : 0.875rem;
 
+:root {
+  --site-accent: #984815;
+  --site-accent-soft: color-mix(in srgb, var(--site-accent) 12%, var(--global-bg-color));
+}
+
+html[data-theme="dark"] {
+  --site-accent: #ffbf80;
+}
+
 /* ==========================================================================
    Breakpoints
    ========================================================================== */

@@ -76,7 +76,9 @@ button, input, select, textarea,
 
 /* Align profile text and contact row to the same left edge. */
 .sidebar .author__content {text-align:left; padding-left:0; padding-right:0;}
-.sidebar .author__bio, .sidebar .author__affiliation {font-size:$supporting-text-size; line-height:1.45; text-align:left;}
+.sidebar .author__bio, .sidebar .author__affiliation {margin:0; font-size:$supporting-text-size; line-height:1.45; text-align:left;}
+.home-layout .sidebar .author__name {margin-bottom:0.2rem; font-size:$entry-title-size; font-weight:600;}
+.home-layout .sidebar .author__affiliation {font-size:$secondary-text-size; white-space:nowrap;}
 .sidebar .author__urls.author-icon-grid {grid-template-columns:repeat(5, 1.5rem); justify-content:start; column-gap:.65rem; padding-left:0; padding-right:0; margin-left:0;}
 .sidebar .author-icon-grid > li.author-icon-link a {justify-content:flex-start; width:1.5rem; height:1.8rem;}
 .sidebar .author-icon-grid > li.author-icon-link i {width:1.25em; text-align:left; font-size:1.1rem;}
@@ -110,22 +112,97 @@ button, input, select, textarea,
   #main .sidebar .author__urls.author-icon-grid {width:100%; box-sizing:border-box; justify-content:center; margin-inline:auto;}
 }
 
-/* Align the homepage introduction with the top of the portrait. */
-@media (min-width:1024px) {
-  #main > .page:has(.home-switcher) .page__inner-wrap,
-  #main > .page:has(.home-switcher) .page__content {margin-top:0; padding-top:0;}
-  #main > .page:has(.home-switcher) .page__inner-wrap > header:empty {display:none;}
-  #main > .page:has(.home-switcher) .page__content > p:first-of-type {margin-top:0;}
+/* Match the profile column and the introduction at desktop widths. */
+@include breakpoint($large) {
+  #main.home-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    align-items: start;
+    gap: 48px;
+    padding-inline: 24px;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    > .sidebar,
+    > .page {
+      float: none;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    > .sidebar {
+      overflow: visible;
+      padding-top: 0 !important;
+    }
+
+    div.author__avatar {
+      margin: 0;
+      text-align: center;
+    }
+
+    div.author__avatar img {
+      display: block;
+      width: 175px;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+
+    .sidebar .author__content,
+    .sidebar .author__bio,
+    .sidebar .author__affiliation {
+      text-align: center;
+    }
+
+    .sidebar .author__urls.author-icon-grid {
+      justify-content: center;
+    }
+
+    .sidebar .author-icon-grid > li.author-icon-link a {
+      justify-content: center;
+    }
+
+    .sidebar .author-icon-grid > li.author-icon-link i {
+      text-align: center;
+    }
+
+    .page__inner-wrap > header {
+      display: none;
+    }
+
+    .page__content > p:first-of-type {
+      margin-top: 0;
+    }
+  }
 }
 
-/* Republish homepage portrait and introduction alignment. */
+@media (max-width: 32rem) {
+  .home-layout .sidebar [itemtype="http://schema.org/Person"] {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 0.75rem;
+    row-gap: 0.4rem;
+  }
 
-/* Override theme sticky sidebar offsets on the homepage. */
-@media (min-width:1024px) {
-  #main.home-layout {display:grid; grid-template-columns:230px minmax(0,1fr); gap:48px; align-items:start;}
-  #main.home-layout > .sidebar.sticky {position:relative !important; top:auto !important; transform:none !important; margin:0 !important; padding:0 !important; height:auto !important; align-self:start;}
-  #main.home-layout > .page {margin:0 !important; padding:0 !important; align-self:start;}
-  #main.home-layout .author__avatar {margin-top:0 !important; padding-top:0 !important;}
-  #main.home-layout .page__inner-wrap > header {display:none;}
-  #main.home-layout .page__inner-wrap, #main.home-layout .page__content, #main.home-layout .page__content > p:first-child {margin-top:0 !important; padding-top:0 !important;}
+  .home-layout .sidebar div.author__avatar {
+    width: 100%;
+    grid-row: span 2;
+  }
+
+  .home-layout .sidebar .author__content,
+  .home-layout .sidebar .author__urls-wrapper {
+    display: block;
+    grid-column: 2;
+  }
+
+  .home-layout .sidebar .author__urls {
+    inset-inline: 0 auto;
+  }
 }

@@ -5,6 +5,7 @@
 .masthead {
   position: fixed;
   background: var(--global-bg-color);
+  background: color-mix(in srgb, var(--site-accent) 4%, var(--global-bg-color));
   height: fit-content;
   top: 0;
   width: 100%;
@@ -18,16 +19,18 @@
   &::after {
     content: "";
     position: absolute;
+    inset-inline: 0;
     bottom: 0;
     height: 1px;
     background: var(--global-border-color);
-    width: 100%;
+    background: color-mix(in srgb, var(--site-accent) 22%, var(--global-bg-color));
+    pointer-events: none;
   }
 
   &__inner-wrap {
     @include container;
     @include clearfix;
-    padding: 0.5em 1em;
+    padding: 0.65rem 1rem;
     font-family: $global-font-family;
 
     @include breakpoint($x-large) {
@@ -55,27 +58,11 @@
 }
 
 .masthead__menu-item {
-  background-color: var(--global-bg-color);
   display: block;
   list-style-type: none;
   white-space: nowrap;
 
   &--lg {
     padding-right: 0.4em;
-    font-weight: 700;
   }
-}
-
-.masthead__menu-item.selected a {
-  color: var(--global-text-color);
-  font-weight: 700;
-  border-bottom: 2px solid var(--global-text-color);
-  pointer-events: none; /* Move this here */
-  cursor: default; /* Move this here too */
-}
-
-.masthead__menu-item.selected a:hover {
-  color: var(--global-text-color);
-  border-bottom: 2px solid var(--global-text-color);
-  /* No need to repeat pointer-events and cursor here */
 }

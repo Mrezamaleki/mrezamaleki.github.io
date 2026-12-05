@@ -16,9 +16,9 @@
 
   <div class="author__content">
     <h3 class="author__name">{{ author.name }}</h3>
+    {% if author.employer %}<p class="author__affiliation">{{ author.employer }}</p>{% endif %}
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-    {% if author.bio %}<p class="author__bio" style="margin-bottom:0; line-height:1.45;">{{ author.bio | remove: '<br>Vector Faculty Affiliate Researcher' | remove: 'Vector Faculty Affiliate Researcher' }}</p>{% endif %}
-    {% if author.employer %}<p class="author__affiliation" style="margin:0; line-height:1.45;">{{ author.employer }}</p>{% endif %}
+    {% if author.bio %}<p class="author__bio">{{ author.bio | remove: '<br>Vector Faculty Affiliate Researcher' | remove: 'Vector Faculty Affiliate Researcher' }}</p>{% endif %}
   </div>
 
   <div class="author__urls-wrapper">

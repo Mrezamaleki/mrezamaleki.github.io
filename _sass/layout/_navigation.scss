@@ -177,21 +177,24 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  background: var(--global-bg-color);
 
   a {
     display: block;
-    margin: 0 0.4rem;
-    padding: 0.5rem 0;
-
-    @include breakpoint($medium) {
-      margin: 0 0.6rem;
-    }
-    color: var(--global-masthead-link-color);
+    border-radius: 0.35rem;
+    padding: 0.45rem 0.7rem;
+    color: var(--global-text-color);
+    font-size: $supporting-text-size;
+    font-weight: 600;
     text-decoration: none;
 
     &:hover {
-      color: var(--global-masthead-link-color-hover);
+      color: var(--site-accent);
+      background: var(--site-accent-soft);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--site-accent);
+      outline-offset: 2px;
     }
   }
 
@@ -200,11 +203,29 @@
     height: 2.5rem;
     padding: 0 0.5rem;
     border: 0;
-    outline: none;
-    background-color: var(--global-bg-color);
+    border-radius: 0.35rem;
+    background: transparent;
     color: var(--global-text-color);
     cursor: pointer;
     z-index: 100;
+
+    &:hover {
+      background: var(--site-accent-soft);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--site-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .masthead__menu-item.selected:not(.masthead__menu-item--lg) a {
+    color: var(--site-accent);
+    background: var(--site-accent-soft);
+  }
+
+  .masthead__cv-link {
+    color: var(--site-accent);
   }
 
   .visible-links {
@@ -215,62 +236,36 @@
     li {
       display: table-cell;
       vertical-align: middle;
+    }
 
-      &:first-child {
-        font-weight: bold;
-        white-space: normal;
+    .masthead__menu-item--lg a {
+      padding-inline-start: 0;
+      font-size: $entry-title-size;
+      font-weight: 700;
 
-        a {
-          margin-left: 0;
-        }
-      }
-
-      &:last-child {
-        a {
-          margin-right: 0;
-        }
+      &:hover {
+        background: transparent;
       }
     }
 
-    #theme-toggle {
-      a {
-        width: 25px;
-        display: flex;
-        justify-content: center;
-        cursor: pointer;
-      }
+    .masthead__cv-link {
+      box-shadow: inset 0 0 0 1px var(--site-accent);
     }
 
-    a {
-      position: relative;
-
-      &:before {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        height: 4px;
-        background: var(--global-border-color);
-        width: 100%;
-        -webkit-transition: $global-transition;
-        transition: $global-transition;
-        -webkit-transform: scaleX(0);
-            -ms-transform: scaleX(0);
-                transform: scaleX(0); /* hide*/
-      }
-
-      &:hover:before {
-        -webkit-transform: scaleX(1);
-            -ms-transform: scaleX(1);
-                transform: scaleX(1); /* reveal*/
-      }
+    #theme-toggle a {
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0;
+      cursor: pointer;
     }
   }
-
 
   @include breakpoint($large) {
     .visible-links {
       display: flex;
+      gap: 0.3rem;
       justify-self: center;
 
       > .masthead__menu-item--lg,
@@ -302,14 +297,7 @@
     box-shadow: 0 0 10px rgba(#000, 0.25);
 
     a {
-      margin: 0;
-      padding: 10px 20px;
-      font-size: $type-size-5;
-
-      &:hover {
-        color: var(--global-masthead-link-color-hover);
-        background: var(--global-border-color);
-      }
+      padding: 0.6rem 0.9rem;
     }
 
     &:before {
