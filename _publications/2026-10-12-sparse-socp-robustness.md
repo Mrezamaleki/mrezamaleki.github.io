@@ -1,6 +1,16 @@
 ---
 title: "Certified Robustness via Sparse Second-Order Cone Relaxations"
 collection: publications
+authors:
+  - "M. Maleki"
+  - "D. Sadig"
+  - "R. Sidibomma"
+  - "M. Fazlyab"
+  - "A. Adibi"
+  - "R. Samavi"
+paper_links:
+  - label: "arXiv"
+    url: "https://arxiv.org/abs/2610.16016"
 year: 2026
 category: preprints
 excerpt: "Sparse SOCP relaxations and a class-wise verification cascade for neural-network robustness. Joint work with Johns Hopkins University and Augusta University."

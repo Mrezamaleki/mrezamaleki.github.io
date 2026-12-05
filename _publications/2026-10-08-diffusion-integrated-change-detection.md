@@ -1,6 +1,17 @@
 ---
 title: "Quickest Change Detection with Diffusion-Integrated Scores"
 collection: publications
+authors:
+  - "A. Adibi"
+  - "M. Maleki"
+  - "S. Kulkarni"
+  - "H. V. Poor"
+equal_contributors:
+  - "A. Adibi"
+  - "M. Maleki"
+paper_links:
+  - label: "arXiv"
+    url: "https://arxiv.org/abs/2610.12200"
 year: 2026
 category: preprints
 excerpt: "DI-SCUSUM: training-free sequential change detection. Joint work with Augusta University and Princeton University; equal contribution with Arman Adibi."

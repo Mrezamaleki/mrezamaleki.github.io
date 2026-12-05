@@ -1,6 +1,14 @@
 ---
 title: "Using Overlapped Resonators in Wireless Power Transfer for Uniform Electromagnetic Field and Removing Blank Spots in Free Moving Applications"
 collection: publications
+authors:
+  - "S. Pahlavan"
+  - "M. Shooshtari"
+  - "M. Maleki"
+  - "S. Jafarabadi Ashtiani"
+paper_links:
+  - label: "journal"
+    url: "https://doi.org/10.3390/electronics11081204"
 year: 2022
 category: manuscripts
 excerpt: "Overlapping transmitter-coil arrays reduce power gaps as a receiver moves across a wireless-power surface."

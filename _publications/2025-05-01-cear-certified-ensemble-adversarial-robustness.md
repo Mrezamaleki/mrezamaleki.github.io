@@ -1,6 +1,14 @@
 ---
 title: "CEAR: Certified Ensemble Adversarial Robustness in DNNs"
 collection: publications
+authors:
+  - "D. Sadig"
+  - "M. Maleki"
+  - "H. Karimi"
+  - "R. Samavi"
+paper_links:
+  - label: "proceedings"
+    url: "https://proceedings.mlr.press/v318/sadig26a.html"
 year: 2026
 category: conferences
 excerpt: "An ensemble method combining noise-trained networks, voting rules, and randomized-smoothing certificates."

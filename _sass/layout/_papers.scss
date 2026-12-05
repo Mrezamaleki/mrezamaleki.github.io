@@ -1,0 +1,69 @@
+#main.papers-index {
+  --papers-accent: #984815;
+  max-width: 870px;
+}
+
+html[data-theme="dark"] #main.papers-index {
+  --papers-accent: #ffbf80;
+}
+
+.papers-index {
+  .papers-index__group + .papers-index__group {
+    margin-top: 1.65rem;
+  }
+
+  .papers-index__year {
+    margin: 0 0 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--papers-accent);
+    font-size: 1.5rem;
+  }
+
+  .paper-entry + .paper-entry {
+    margin-top: 0.9rem;
+  }
+
+  .paper-entry__title {
+    margin: 0 0 0.1rem;
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+
+  .paper-entry__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .paper-entry__authors,
+  .paper-entry__meta {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.45;
+  }
+
+  .paper-entry__author-highlight,
+  .paper-entry__meta a,
+  .papers-index__notes a {
+    color: var(--papers-accent);
+  }
+
+  .paper-entry__meta a {
+    display: inline-block;
+    margin-inline-start: 0.35em;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .papers-index__notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 1.4rem;
+    font-size: 0.85rem;
+  }
+}

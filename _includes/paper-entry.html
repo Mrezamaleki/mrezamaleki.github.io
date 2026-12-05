@@ -1,0 +1,27 @@
+{% assign entry = include.paper %}
+
+<article class="paper-entry">
+  <h3 class="paper-entry__title"><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+  {% if entry.authors %}
+    <p class="paper-entry__authors">
+      {% for author_name in entry.authors -%}
+        {%- if author_name == include.highlight -%}
+          <strong class="paper-entry__author-highlight">{{ author_name | escape }}</strong>
+        {%- else -%}
+          {{ author_name | escape }}
+        {%- endif -%}
+        {%- if entry.equal_contributors contains author_name -%}<sup>*</sup>{%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+      {% endfor %}
+    </p>
+  {% endif %}
+  <p class="paper-entry__meta">
+    <em>{{ entry.venue | escape }}</em>
+    {% if entry.paperurl %}
+      <a href="{{ entry.paperurl | escape }}" aria-label="PDF: {{ entry.title | escape }}">[pdf]</a>
+    {% endif %}
+    {% for resource in entry.paper_links %}
+      <a href="{{ resource.url | escape }}" aria-label="{{ resource.label | escape }}: {{ entry.title | escape }}">[{{ resource.label | escape }}]</a>
+    {% endfor %}
+  </p>
+</article>
