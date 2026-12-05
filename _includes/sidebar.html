@@ -1,7 +1,7 @@
 {% include base_path %}
 
 {% if page.author_profile or layout.author_profile or page.sidebar %}
-  <div class="sidebar sticky">
+  <div class="sidebar{% unless page.url == "/" %} sticky{% endunless %}"{% if page.url == "/" %} style="position:static; top:auto; padding-top:0; margin-top:0; height:auto; transform:none; align-self:start;"{% endif %}>
   {% if page.author_profile or layout.author_profile %}{% include author-profile.html %}{% endif %}
   {% if page.sidebar %}
     {% for s in page.sidebar %}
