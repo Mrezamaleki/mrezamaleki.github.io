@@ -1,7 +1,7 @@
 {% assign entry = include.paper %}
 
 <article class="paper-entry">
-  <h3 class="paper-entry__title"><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+  <h3 class="paper-entry__title">{{ entry.title | escape }}</h3>
   {% if entry.authors %}
     <p class="paper-entry__authors">
       {% for author_name in entry.authors -%}
