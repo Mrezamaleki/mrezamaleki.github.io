@@ -66,10 +66,20 @@ button, input, select, textarea,
   line-height: 1.6;
 }
 
-/* Compact profile contact icons, with accessible labels. */
-.author__urls.author-icon-grid {display:grid; grid-template-columns:repeat(3, 2.6rem); gap:.25rem .45rem;}
-.author-icon-grid > li:not(.author-icon-link) {grid-column:1 / -1;}
-.author-icon-grid > li.author-icon-link {margin:0; padding:0;}
-.author-icon-grid > li.author-icon-link a {display:flex; align-items:center; justify-content:center; width:2.6rem; height:2.2rem; padding:0; font-size:1.2rem;}
+/* Compact profile and consistent homepage typography. */
+.author__urls.author-icon-grid {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.2rem; width:100%; max-width:100%;}
+.author-icon-grid > li:not(.author-icon-link) {grid-column:1 / -1; white-space:nowrap; font-size:clamp(10px,1.05vw,14px);}
+.author-icon-grid > li.author-icon-link {margin:0; padding:0; min-width:0;}
+.author-icon-grid > li.author-icon-link a {display:flex; align-items:center; justify-content:center; width:100%; height:1.9rem; padding:0; font-size:1rem;}
 .author-icon-grid > li.author-icon-link i {padding:0; margin:0;}
 @media (max-width: 924px) { .author__urls.author-icon-grid:not(.is--visible) {display:none;} }
+.page__content .home-switcher {font-family:$global-font-family; font-size:16px; line-height:1.6; padding:0 .85rem;}
+.page__content .home-switcher .home-tabs {gap:0 clamp(.5rem,1.4vw,1.2rem);}
+.page__content .home-switcher .home-tabs label {font-family:inherit; font-size:16px; line-height:1.4; font-weight:600;}
+.page__content .home-switcher .home-panel,
+.page__content .home-switcher .home-panel p,
+.page__content .home-switcher .home-panel ul,
+.page__content .home-switcher .home-panel li,
+.page__content .home-switcher .home-panel h3 {font-family:inherit; font-size:16px; line-height:1.6;}
+.page__content .home-switcher .home-panel li {margin-bottom:.55rem;}
+.page__content:has(.home-switcher) > p {font-family:$global-font-family; font-size:16px; line-height:1.65;}
