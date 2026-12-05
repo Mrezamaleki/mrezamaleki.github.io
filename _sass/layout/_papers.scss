@@ -1,6 +1,8 @@
 #main.papers-index {
   --papers-accent: #984815;
   max-width: 870px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
 }
 
 html[data-theme="dark"] #main.papers-index {
@@ -16,28 +18,28 @@ html[data-theme="dark"] #main.papers-index {
     margin: 0 0 0.8rem;
     padding-bottom: 0.3rem;
     border-bottom: 2px solid var(--papers-accent);
-    font-size: 1.5rem;
+    font-family: inherit;
+    font-size: 1.35rem;
+    font-weight: 600;
   }
 
   .paper-entry + .paper-entry {
-    margin-top: 0.9rem;
+    margin-top: 1.1rem;
   }
 
   .paper-entry__title {
     margin: 0 0 0.1rem;
-    font-size: 1.1rem;
-    line-height: 1.3;
-  }
-
-  .paper-entry__title a {
-    color: inherit;
-    text-decoration: none;
+    font-family: inherit;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .paper-entry__authors,
   .paper-entry__meta {
     margin: 0;
-    font-size: 0.96rem;
+    font-family: inherit;
+    font-size: 0.92rem;
     line-height: 1.45;
   }
 
