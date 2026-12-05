@@ -7,11 +7,15 @@ redirect_from:
   - /about.html
 ---
 
-I am **Mohammadreza Maleki**, a **Postdoctoral Fellow** in the Trustworthy AI Research Lab at Toronto Metropolitan University and a **Vector Faculty Affiliate Researcher**. I hold a Ph.D. in Computer Systems Engineering from TMU and an M.Sc. in Electrical Engineering from the University of Tehran.
+I am a postdoctoral fellow at [Toronto Metropolitan University](https://www.torontomu.ca/) with [Reza Samavi](https://www.ee.torontomu.ca/~samavi/), and a Vector Faculty Affiliate Researcher. Previously, I was a doctoral researcher in the Trustworthy AI Research Lab at TMU. I received my Ph.D. in Computer Systems Engineering from TMU in 2026, advised by [Reza Samavi](https://www.ee.torontomu.ca/~samavi/). My [research](/portfolio/) uses tools from statistics and optimization to build safe and trustworthy AI, with a focus on certified robustness, neural-network verification, and sequential change detection.
 
-My research focuses on **trustworthy machine learning**, including neural-network verification, certified robust training, and sequential distribution-shift detection. I connect mathematical optimization and statistical inference with **reproducible Python/PyTorch experiments**, using benchmarking, ablation studies, error analysis, and robustness evaluation. I am an author or coauthor of published and under-review work in certified robustness, robust ensembles, and optimization-based verification.
+## Highlights
 
-My applied experience includes **AI-agent workflows, prompt refinement, structured evaluation, product experimentation, and causal inference**. I am interested in **ML engineering, machine-learning research, AI science, and data science** roles that combine mathematical reasoning with implementation and empirical evaluation.
+- Our paper on [sparse second-order cone relaxations for certified robustness](https://arxiv.org/abs/2610.16016) is available on arXiv, in collaboration with researchers at Johns Hopkins University and Augusta University.
+- Our paper on [quickest change detection with diffusion-integrated scores](https://arxiv.org/abs/2610.12200) is available on arXiv, in collaboration with researchers at Princeton University and Augusta University. Arman Adibi and I contributed equally.
+- Our work on [cascading robustness verification](/publications/2025-02-06-cascading-robustness-verification/) was accepted at **IEEE SaTML 2026**.
+- Our paper [CEAR: Certified Ensemble Adversarial Robustness in DNNs](/publications/2025-05-01-cear-certified-ensemble-adversarial-robustness/) was published at **Canadian AI 2026**.
+- I completed my **Ph.D. in May 2026** and began my postdoctoral fellowship at TMU in **June 2026**.
 
 Explore my [research](/portfolio/), [publications](/publications/), [experience](/experience/), and [CV](/cv/).
 
