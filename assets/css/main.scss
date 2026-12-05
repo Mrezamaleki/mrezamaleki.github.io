@@ -108,3 +108,14 @@ button, input, select, textarea,
 .page__content .home-switcher {margin-top:1.4rem;}
 
 /* Republish centered layout and accumulated website updates. */
+
+/* Give the portrait, profile text and contact icons one shared center axis. */
+@media (min-width:1024px) {
+  #main .sidebar [itemtype="http://schema.org/Person"] {width:100%; display:flex; flex-direction:column; align-items:center;}
+  #main .sidebar div.author__avatar {display:flex; justify-content:center; width:100%; margin:0; padding:0;}
+  #main .sidebar div.author__avatar img {display:block; float:none; width:175px; max-width:100%; height:auto; margin:0 auto;}
+  #main .sidebar .author__content {width:100%; text-align:center; padding:0;}
+  #main .sidebar .author__name, #main .sidebar .author__bio, #main .sidebar .author__affiliation {text-align:center;}
+  #main .sidebar .author__urls-wrapper {width:100%;}
+  #main .sidebar .author__urls.author-icon-grid {width:100%; box-sizing:border-box; justify-content:center; margin-inline:auto;}
+}
