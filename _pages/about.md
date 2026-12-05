@@ -42,6 +42,9 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 
 
 
+{% endcapture %}
+
+{% capture home_mentorship %}
 ### Research Mentorship
 - **[Rushendra Sidibomma](https://rushendra10.github.io/)** — Assisted with research supervision during his 2023 Mitacs Globalink internship at the Trustworthy AI Lab and continued collaborating through 2025 on certified robustness and scalable, cascading neural-network verification. Coauthor of a paper published at SaTML 2026; also collaborating on a manuscript planned for submission to AISTATS 2027.
 - **Daniel Sadig** — Assisted with supervision of his M.A.Sc. research in Computer Engineering at Toronto Metropolitan University on machine-learning robustness and probabilistic certified robustness. Coauthor of a paper published at Canadian AI 2026 and the CoRe-CROWN manuscript under review at AAAI 2027; also collaborating on a manuscript planned for submission to AISTATS 2027. Graduated in Summer 2026.
@@ -54,6 +57,9 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 - **Invited Reviewer**, *Machine Learning* (Springer Nature), 2026.
 - **Invited Reviewer**, 18th Asian Conference on Machine Learning (ACML), 2026.
 
+{% endcapture %}
+
+{% capture home_awards %}
 ### Honors and Awards
 
 - **TMU Graduate Fellowship**, 2023–2025.
@@ -67,16 +73,22 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 <div class="home-switcher" markdown="0">
 <input class="home-choice" type="radio" name="home-section" id="home-highlights" checked="checked">
 <input class="home-choice" type="radio" name="home-section" id="home-teaching">
+<input class="home-choice" type="radio" name="home-section" id="home-mentorship">
 <input class="home-choice" type="radio" name="home-section" id="home-service">
+<input class="home-choice" type="radio" name="home-section" id="home-awards">
 <div class="home-tabs">
 <label for="home-highlights">Highlights</label>
-<label for="home-teaching">Teaching &amp; Mentorship</label>
-<label for="home-service">Service &amp; Awards</label>
+<label for="home-teaching">Teaching</label>
+<label for="home-mentorship">Mentorship</label>
+<label for="home-service">Service</label>
+<label for="home-awards">Awards</label>
 </div>
 <div class="home-panel-frame">
 <div class="home-panel highlights-panel">{{ home_highlights | markdownify }}</div>
 <div class="home-panel teaching-panel">{{ home_teaching | markdownify }}</div>
+<div class="home-panel mentorship-panel">{{ home_mentorship | markdownify }}</div>
 <div class="home-panel service-panel">{{ home_service | markdownify }}</div>
+<div class="home-panel awards-panel">{{ home_awards | markdownify }}</div>
 </div>
 </div>
 <style>
@@ -84,11 +96,11 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 .home-switcher .home-choice {position:absolute; width:1px; height:1px; opacity:0; margin:0; padding:0;}
 .home-switcher .home-tabs {display:flex; flex-wrap:wrap; gap:0 1.2rem; border-bottom:1px solid var(--global-border-color);}
 .home-switcher .home-tabs label {display:block; width:auto; margin:0 0 -1px; padding:.7rem 0; font:inherit; font-weight:600; color:var(--global-text-color); opacity:.55; border-bottom:2px solid transparent; cursor:pointer;}
-#home-highlights:checked ~ .home-tabs label[for="home-highlights"], #home-teaching:checked ~ .home-tabs label[for="home-teaching"], #home-service:checked ~ .home-tabs label[for="home-service"] {opacity:1; border-bottom-color:#f58220;}
-#home-highlights:focus-visible ~ .home-tabs label[for="home-highlights"], #home-teaching:focus-visible ~ .home-tabs label[for="home-teaching"], #home-service:focus-visible ~ .home-tabs label[for="home-service"] {outline:2px solid currentColor;}
+#home-highlights:checked ~ .home-tabs label[for="home-highlights"], #home-teaching:checked ~ .home-tabs label[for="home-teaching"], #home-service:checked ~ .home-tabs label[for="home-service"], #home-mentorship:checked ~ .home-tabs label[for="home-mentorship"], #home-awards:checked ~ .home-tabs label[for="home-awards"] {opacity:1; border-bottom-color:#f58220;}
+#home-highlights:focus-visible ~ .home-tabs label[for="home-highlights"], #home-teaching:focus-visible ~ .home-tabs label[for="home-teaching"], #home-service:focus-visible ~ .home-tabs label[for="home-service"], #home-mentorship:focus-visible ~ .home-tabs label[for="home-mentorship"], #home-awards:focus-visible ~ .home-tabs label[for="home-awards"] {outline:2px solid currentColor;}
 .home-switcher .home-panel-frame {height:400px; overflow:hidden;}
 .home-switcher .home-panel {display:none; box-sizing:border-box; height:100%; overflow-y:auto; padding:1rem .75rem 1rem 0;}
-#home-highlights:checked ~ .home-panel-frame .highlights-panel, #home-teaching:checked ~ .home-panel-frame .teaching-panel, #home-service:checked ~ .home-panel-frame .service-panel {display:block;}
+#home-highlights:checked ~ .home-panel-frame .highlights-panel, #home-teaching:checked ~ .home-panel-frame .teaching-panel, #home-service:checked ~ .home-panel-frame .service-panel, #home-mentorship:checked ~ .home-panel-frame .mentorship-panel, #home-awards:checked ~ .home-panel-frame .awards-panel {display:block;}
 .home-switcher .home-panel ul {padding-left:1.2rem; margin-top:0;}
 .home-switcher .home-panel li {margin-bottom:.65rem;}
 .home-switcher .home-panel h3 {font:inherit; font-weight:600; margin:1rem 0 .5rem;}
