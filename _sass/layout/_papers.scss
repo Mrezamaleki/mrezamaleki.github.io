@@ -1,8 +1,6 @@
 #main.papers-index {
   --papers-accent: #984815;
   max-width: 870px;
-  font-family: $global-font-family;
-  font-size: 16px;
 }
 
 html[data-theme="dark"] #main.papers-index {
@@ -18,8 +16,7 @@ html[data-theme="dark"] #main.papers-index {
     margin: 0 0 0.8rem;
     padding-bottom: 0.3rem;
     border-bottom: 2px solid var(--papers-accent);
-    font-family: inherit;
-    font-size: 1.35rem;
+    font-size: $type-size-4;
     font-weight: 600;
   }
 
@@ -29,8 +26,7 @@ html[data-theme="dark"] #main.papers-index {
 
   .paper-entry__title {
     margin: 0 0 0.1rem;
-    font-family: inherit;
-    font-size: 1.02rem;
+    font-size: $entry-title-size;
     font-weight: 600;
     line-height: 1.4;
   }
@@ -38,9 +34,15 @@ html[data-theme="dark"] #main.papers-index {
   .paper-entry__authors,
   .paper-entry__meta {
     margin: 0;
-    font-family: inherit;
-    font-size: 0.92rem;
     line-height: 1.45;
+  }
+
+  .paper-entry__authors {
+    font-size: $supporting-text-size;
+  }
+
+  .paper-entry__meta {
+    font-size: $secondary-text-size;
   }
 
   .paper-entry__author-highlight,
@@ -66,6 +68,6 @@ html[data-theme="dark"] #main.papers-index {
     flex-wrap: wrap;
     gap: 0.4rem 1rem;
     margin-top: 1.4rem;
-    font-size: 0.85rem;
+    font-size: $secondary-text-size;
   }
 }

@@ -5,6 +5,7 @@
 #main {
   @include container;
   @include clearfix;
+  line-height: $reading-line-height;
   margin-top: 2em;
   padding-left: 1em;
   padding-right: 1em;
@@ -98,6 +99,10 @@
 
   .small {
     font-size: $type-size-6;
+  }
+
+  .page__citation {
+    font-size: $secondary-text-size;
   }
 
   /* blockquote citations */
@@ -228,8 +233,8 @@
 .page__meta {
   margin-top: 2em;
   color: var(--global-text-color-light);
-  font-family: $sans-serif;
-  font-size: $type-size-6;
+  font-family: $global-font-family;
+  font-size: $secondary-text-size;
 
   p {
     margin: 0;

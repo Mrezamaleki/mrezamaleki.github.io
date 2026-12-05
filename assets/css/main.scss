@@ -49,9 +49,6 @@ button, input, select, textarea,
 .author__urls-wrapper, .archive__item-title, .page__footer {
   font-family: $global-font-family;
 }
-.page__content {
-  line-height: 1.65;
-}
 .page__content h2 {
   margin-top: 1.65em;
 }
@@ -73,20 +70,13 @@ button, input, select, textarea,
 .author-icon-grid > li.author-icon-link a {display:flex; align-items:center; justify-content:center; width:100%; height:1.9rem; padding:0; font-size:1rem;}
 .author-icon-grid > li.author-icon-link i {padding:0; margin:0;}
 @media (max-width: 924px) { .author__urls.author-icon-grid:not(.is--visible) {display:none;} }
-.page__content .home-switcher {font-family:$global-font-family; font-size:16px; line-height:1.6; padding:0 .85rem;}
+.page__content .home-switcher {padding:0 .85rem;}
 .page__content .home-switcher .home-tabs {gap:0 clamp(.5rem,1.4vw,1.2rem);}
-.page__content .home-switcher .home-tabs label {font-family:inherit; font-size:16px; line-height:1.4; font-weight:600;}
-.page__content .home-switcher .home-panel,
-.page__content .home-switcher .home-panel p,
-.page__content .home-switcher .home-panel ul,
-.page__content .home-switcher .home-panel li,
-.page__content .home-switcher .home-panel h3 {font-family:inherit; font-size:16px; line-height:1.6;}
 .page__content .home-switcher .home-panel li {margin-bottom:.55rem;}
-.page__content:has(.home-switcher) > p {font-family:$global-font-family; font-size:16px; line-height:1.65;}
 
 /* Align profile text and contact row to the same left edge. */
 .sidebar .author__content {text-align:left; padding-left:0; padding-right:0;}
-.sidebar .author__bio, .sidebar .author__affiliation {font-size:16px; line-height:1.45; text-align:left;}
+.sidebar .author__bio, .sidebar .author__affiliation {font-size:$supporting-text-size; line-height:1.45; text-align:left;}
 .sidebar .author__urls.author-icon-grid {grid-template-columns:repeat(5, 1.5rem); justify-content:start; column-gap:.65rem; padding-left:0; padding-right:0; margin-left:0;}
 .sidebar .author-icon-grid > li.author-icon-link a {justify-content:flex-start; width:1.5rem; height:1.8rem;}
 .sidebar .author-icon-grid > li.author-icon-link i {width:1.25em; text-align:left; font-size:1.1rem;}
