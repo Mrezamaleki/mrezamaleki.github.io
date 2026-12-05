@@ -119,3 +119,11 @@ button, input, select, textarea,
   #main .sidebar .author__urls-wrapper {width:100%;}
   #main .sidebar .author__urls.author-icon-grid {width:100%; box-sizing:border-box; justify-content:center; margin-inline:auto;}
 }
+
+/* Align the homepage introduction with the top of the portrait. */
+@media (min-width:1024px) {
+  #main > .page:has(.home-switcher) .page__inner-wrap,
+  #main > .page:has(.home-switcher) .page__content {margin-top:0; padding-top:0;}
+  #main > .page:has(.home-switcher) .page__inner-wrap > header:empty {display:none;}
+  #main > .page:has(.home-switcher) .page__content > p:first-of-type {margin-top:0;}
+}
