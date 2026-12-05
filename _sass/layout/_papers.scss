@@ -1,30 +1,37 @@
-#main.papers-index {
-  --papers-accent: #984815;
+#main.papers-index,
+#main.experience-index {
+  --index-accent: #984815;
   max-width: 870px;
 }
 
-html[data-theme="dark"] #main.papers-index {
-  --papers-accent: #ffbf80;
+html[data-theme="dark"] #main.papers-index,
+html[data-theme="dark"] #main.experience-index {
+  --index-accent: #ffbf80;
 }
 
-.papers-index {
-  .papers-index__group + .papers-index__group {
+.papers-index,
+.experience-index {
+  .papers-index__group + .papers-index__group,
+  .experience-index__group + .experience-index__group {
     margin-top: 1.65rem;
   }
 
-  .papers-index__year {
+  .papers-index__year,
+  .experience-index__heading {
     margin: 0 0 0.8rem;
     padding-bottom: 0.3rem;
-    border-bottom: 2px solid var(--papers-accent);
+    border-bottom: 2px solid var(--index-accent);
     font-size: $type-size-4;
     font-weight: 600;
   }
 
-  .paper-entry + .paper-entry {
+  .paper-entry + .paper-entry,
+  .experience-entry + .experience-entry {
     margin-top: 1.1rem;
   }
 
-  .paper-entry__title {
+  .paper-entry__title,
+  .experience-entry__title {
     margin: 0 0 0.1rem;
     font-size: $entry-title-size;
     font-weight: 600;
@@ -32,23 +39,29 @@ html[data-theme="dark"] #main.papers-index {
   }
 
   .paper-entry__authors,
-  .paper-entry__meta {
+  .paper-entry__meta,
+  .experience-entry__organization,
+  .experience-entry__meta {
     margin: 0;
     line-height: 1.45;
   }
 
-  .paper-entry__authors {
+  .paper-entry__authors,
+  .experience-entry__organization {
     font-size: $supporting-text-size;
   }
 
-  .paper-entry__meta {
+  .paper-entry__meta,
+  .experience-entry__meta {
     font-size: $secondary-text-size;
   }
+}
 
+.papers-index {
   .paper-entry__author-highlight,
   .paper-entry__meta a,
   .papers-index__notes a {
-    color: var(--papers-accent);
+    color: var(--index-accent);
   }
 
   .paper-entry__meta a {
@@ -69,5 +82,20 @@ html[data-theme="dark"] #main.papers-index {
     gap: 0.4rem 1rem;
     margin-top: 1.4rem;
     font-size: $secondary-text-size;
+  }
+}
+
+.experience-entry {
+  .experience-entry__project {
+    margin: 0.65rem 0 0;
+  }
+
+  .experience-entry__description {
+    margin: 0.45rem 0 0;
+    padding-inline-start: 1.25rem;
+
+    li + li {
+      margin-top: 0.2rem;
+    }
   }
 }

@@ -5,9 +5,9 @@ main:
     url: /experience/
   - title: "Papers"
     url: /publications/
-  - title: "CV"
-    url: /files/Mohammadreza-Maleki-CV.pdf
   - title: "Talks"
     url: /talks/
+  - title: "CV"
+    url: /files/Mohammadreza-Maleki-CV.pdf
 
 # Primary navigation order
