@@ -1,61 +1,91 @@
 ---
-layout: archive
-title: "Research and Selected Projects"
+layout: default
+title: "Research"
 permalink: /portfolio/
 author_profile: false
 ---
 
-<p>My work connects trustworthy machine learning, optimization, and statistical inference. These projects summarize methods and documented results; <a href="/experience/">Experience</a> describes my responsibilities and appointments.</p>
+<main id="main" class="research-index" aria-labelledby="research-title">
+  <header class="research-header">
+    <h1 id="research-title">{{ page.title | escape }}</h1>
+    <p>I use optimization and statistics to study when a neural network’s prediction can be certified, how quickly a change in data can be detected, and when records provide enough evidence to verify a claim.</p>
+    <nav class="research-jump" aria-label="Research topics">
+      <a href="#robustness">Certified robustness</a>
+      <a href="#change-detection">Change detection</a>
+      <a href="#settlement">Settlement verification</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#engineering">Earlier engineering</a>
+    </nav>
+  </header>
 
-<h2>Scalable Neural-Network Robustness Verification</h2>
-<ul>
-<li>Developed sparse second-order cone programming (SOCP) relaxations to strengthen certified robustness guarantees for ReLU networks, using selective McCormick lifting and local 2 × 2 positive-semidefinite constraints.</li>
-<li>Designed <strong>CORE</strong>, a class-wise verification cascade that matched SDP-certified robust accuracy while reducing average verification time by up to <strong>86.30%</strong> on a fully connected MNIST benchmark.</li>
-<li>Evaluated fully connected and convolutional networks on MNIST and CIFAR-10 against LP, SDP, and α,β-CROWN baselines using certified robust accuracy and runtime.</li>
-</ul>
+  <section class="research-topic" aria-labelledby="robustness">
+    <h2 id="robustness">Certified robustness of neural networks</h2>
+    <p class="research-question">How much can an input change before a model changes its mind?</p>
+    <p>A handwritten 8 can still look like an 8 after a small change to its pixels, even when a classifier labels it as a 3. My doctoral research asked whether we can certify the model’s prediction for <em>every</em> input within a specified distance of the original image. A sound verifier produces a mathematical guarantee when it succeeds. If its bounds are too loose to decide, the input remains unresolved.</p>
 
-<p><strong>Collaborators:</strong> Mahyar Fazlyab (Johns Hopkins University), Arman Adibi (Augusta University), Daniel Sadig, Rushendra Sidibomma, and Reza Samavi.</p>
-<p><a href="/publications/2026-10-12-sparse-socp-robustness/">Paper summary and author details</a> · <a href="https://arxiv.org/pdf/2610.16016">Download the arXiv preprint</a></p>
+    <figure class="research-figure">
+      <div class="research-example">
+        <div class="research-example__input">
+          <img src="{{ '/images/research/defense-original-eight.png' | relative_url }}" width="243" height="193" alt="The original image of a handwritten 8">
+          <div><strong>Original image</strong><span>Model predicts 8</span></div>
+        </div>
+        <div class="research-example__input">
+          <img src="{{ '/images/research/defense-perturbed-eight.png' | relative_url }}" width="170" height="186" alt="The same handwritten digit with altered pixels, still resembling an 8">
+          <div><strong>Perturbed image</strong><span>Model predicts 3</span></div>
+        </div>
+      </div>
+      <figcaption>The two inputs look similar to a reader, but the model assigns different labels. Example from my April 2026 Ph.D. defense.</figcaption>
+    </figure>
 
-<h2>CoRe-CROWN: Conic-Regularized Certified Robust Training</h2>
-<ul>
-<li>Developed certified robust training that combines a Dual-CROWN objective with sparse SOCP-derived regularization applied during training.</li>
-<li>Designed influence-based selection of unstable ReLU units and local lifted constraints using McCormick envelopes and 2 × 2 positive-semidefinite constraints.</li>
-<li>Evaluated clean accuracy, adversarial robustness, and complete certified accuracy to examine the effect of the training regularizer.</li>
-</ul>
+    <h3>Building tighter certificates</h3>
+    <p>Verification involves bounding the model’s scores over the entire set of allowed inputs. Linear programming is relatively fast but can miss interactions between neurons. Semidefinite programming models more of these interactions, typically at a higher cost. Our <a href="{{ '/publications/2026-10-12-sparse-socp-robustness/' | relative_url }}">sparse second-order cone relaxation</a> adds constraints for selected pairs of variables, giving the verifier more information without building the full semidefinite model.</p>
 
-<h2>Sequential Distribution-Shift Detection — DI-SCUSUM</h2>
-<ul>
-<li>Co-developed a training-free method for streaming change detection using closed-form scores across Gaussian smoothing scales.</li>
-<li>Established detection-delay and false-alarm guarantees linked to Kullback–Leibler divergence under empirical models.</li>
-<li>Evaluated Gaussian simulations, MNIST, and Oxford-IIIT Pet at matched false-alarm levels. In a calibrated anisotropic Gaussian experiment, achieved approximately <strong>91% lower detection delay</strong> than score-based CUSUM, nearly matching likelihood-ratio CUSUM.</li>
-</ul>
-<p><strong>Equal contribution:</strong> Arman Adibi (Augusta University) and Mohammadreza Maleki (Toronto Metropolitan University). Collaboration with Sanjeev Kulkarni and H. Vincent Poor at Princeton University.</p>
-<p><a href="/publications/2026-10-08-diffusion-integrated-change-detection/">Paper summary and author details</a> · <a href="https://arxiv.org/pdf/2610.12200">Download the arXiv preprint</a></p>
+    <h3>Spending more computation on difficult cases</h3>
+    <p>Many inputs can be certified with an inexpensive check. <a href="{{ '/publications/2025-02-06-cascading-robustness-verification/' | relative_url }}">Cascading Robustness Verification</a> applies stronger verifiers only to inputs the fast stages leave unresolved. Our class-wise extension, CORE, escalates only for competing classes that remain possible under the current bounds. On the reported fully connected MNIST benchmark, CORE matched the evaluated semidefinite verifier’s certified robust accuracy with up to <strong>86.30% lower average verification time</strong>.</p>
 
-<h2>Secure Machine Learning — UN PET Lab Hackathon</h2>
-<p>Secure Machine Learning course project, December 2022.</p>
-<ul>
-<li>Built a prediction workflow for hidden training labels using privacy-budgeted queries and SmartNoise.</li>
-<li>Applied missingness screening, histogram analysis, and correlation analysis; compared linear regression, random forest classification, and logistic regression.</li>
-<li>Obtained a <strong>0.6934 competition score</strong> with logistic regression at total epsilon expenditure of <strong>1.85</strong>. This is the reported competition score, not a classification-accuracy percentage.</li>
-<li>Extended the study to heart-disease prediction: reported decision-tree accuracy was 57% without differential privacy and 52% with epsilon = 0.1 in the documented experiment.</li>
-</ul>
-<p><a href="https://github.com/Mrezamaleki/secure-machine-learning-course-project">Code, methods, reported results, and limitations</a></p>
+    <h3>Training models that are easier to certify</h3>
+    <p>Verification tells us what a trained network already guarantees. Certified training changes the network itself by incorporating a worst-case bound into its training objective. In CoRe-CROWN, we combine a differentiable Dual-CROWN bound with a sparse, second-order cone regularizer that targets selected unstable units. We evaluate how this affects clean accuracy, accuracy under attacks, and certified accuracy.</p>
 
-<h2>Cascading and Ensemble Robustness</h2>
-<ul>
-<li>Developed staged verification that applies stronger methods only to unresolved cases and evaluates certificate-quality/runtime trade-offs.</li>
-<li>Contributed to CEAR, an ensemble robustness framework evaluated on MNIST, CIFAR-10, and Tiny ImageNet.</li>
-</ul>
-<p>See the <a href="/publications/">SaTML and Canadian AI publications</a> for paper summaries and downloads.</p>
+    <h3>Certifying an ensemble</h3>
+    <p><a href="{{ '/publications/2025-05-01-cear-certified-ensemble-adversarial-robustness/' | relative_url }}">CEAR</a> combines the class probabilities from multiple models. One aggregation rule limits the influence of unusually different predictions, while another gives more weight to models that performed well on perturbed validation data. Randomized smoothing then certifies a radius around each input within which the smoothed ensemble’s prediction stays fixed, when a certificate can be established. We evaluated the method on MNIST, CIFAR-10, and Tiny ImageNet.</p>
+  </section>
 
-<h2>Earlier Engineering Projects</h2>
-<ul>
-<li><strong>Master’s thesis — Phase Array Inductive Wireless Power Transfer for Moving Load:</strong> University of Tehran; supervised by Prof. Shahin Jafarabadi Ashtiani. Research involved mathematical modeling, optimization, and simulation of inductive wireless power-transfer systems.</li>
-<li><strong>Bachelor’s capstone — Basics and Applications of Digital Controlled Oscillators:</strong> Isfahan University of Technology; supervised by Prof. Masood Omoomi.</li>
-<li><strong>X-band microwave amplifier:</strong> Bachelor’s elective project on amplifier design and simulation; supervised by Prof. Abolghasem Zeidaabadi Nezhad.</li>
-<li><strong>Deep Brain Stimulator national project:</strong> Contributed to the design, optimization, and evaluation of Class-E/D amplifiers, power and data coils, and rectifiers.</li>
-</ul>
+  <section class="research-topic" aria-labelledby="change-detection">
+    <h2 id="change-detection">Sequential change detection</h2>
+    <p class="research-question">How quickly can we detect that incoming data have changed without raising too many false alarms?</p>
+    <p>Imagine watching a stream of images that initially contains cats and later starts showing dogs. A single ambiguous image may tell us little. A sustained pattern is more informative. The goal is to detect the change soon after it occurs while rarely raising an alarm before it happens. Classical likelihood-ratio methods require probability models for both regimes. In our setting, we start with reference samples from each regime.</p>
+    <p>In <a href="{{ '/publications/2026-10-08-diffusion-integrated-change-detection/' | relative_url }}">DI-SCUSUM</a>, we turn each reference set into a smooth distribution by placing a Gaussian around each sample. From these distributions we compute scores, which describe how the log density changes locally. We combine evidence across smoothing scales and accumulate it over time using CUSUM. The scores are available in closed form, so the method requires no trained score network.</p>
 
-<p>For a consolidated summary, see my <a href="/cv/">CV</a> or <a href="/files/Mohammadreza-Maleki-CV.pdf">download the two-page PDF</a>.</p>
+    <figure class="research-figure">
+      <ol class="research-flow" aria-label="How DI-SCUSUM processes observations">
+        <li><strong>Model each regime</strong><span>Smooth its reference samples at several scales.</span></li>
+        <li><strong>Compare the scores</strong><span>Measure how strongly each new observation supports a change.</span></li>
+        <li><strong>Accumulate evidence</strong><span>Signal a change when the running statistic crosses a threshold.</span></li>
+      </ol>
+      <figcaption>Evidence from each observation may be weak. Evidence that persists across observations can trigger an alarm.</figcaption>
+    </figure>
+
+    <p>We analyze false alarms and detection delay under the fitted empirical models. In one calibrated Gaussian experiment with unequal variances across directions, DI-SCUSUM reduced detection delay by about <strong>91%</strong> relative to single-scale score-based CUSUM at comparable false-alarm levels. We also evaluated the method on MNIST and Oxford-IIIT Pet. This is joint work with Arman Adibi, Sanjeev Kulkarni, and H. Vincent Poor, with equal contribution from Arman and me.</p>
+  </section>
+
+  <section class="research-topic" aria-labelledby="settlement">
+    <h2 id="settlement">Independent verification of financial settlement reports</h2>
+    <p class="research-question">When do public ledger records provide enough evidence to verify an end-of-day report?</p>
+    <p>A settlement report states what participating institutions owe or have transferred. A public ledger records transactions, but a verifier still has to determine which records belong to the institutions, transfers, and reporting period in question. For example, a transfer for the expected amount provides stronger evidence when it can also be linked to the correct institution and settlement day.</p>
+    <p>In my <a href="{{ '/experience/' | relative_url }}#industry-research">Mitacs Accelerate project</a> with Toronto Metropolitan University and jamais51 Technologies, I study the conditions under which an independent verifier can confirm a reported balance or transfer, identify a discrepancy, or withhold a verdict when the evidence is incomplete. The project includes evaluating these distinctions using archived blockchain test-network data and controlled reporting errors.</p>
+  </section>
+
+  <section class="research-topic" aria-labelledby="privacy">
+    <h2 id="privacy">Learning with a privacy budget</h2>
+    <p class="research-question">Can a model learn useful predictions when it only has access to noisy estimates of its training labels?</p>
+    <p>In a Secure Machine Learning course project for the UN PET Lab hackathon, the target labels were hidden. I used SmartNoise to query the data under a privacy budget and trained models from the approximate labels. Each query consumed part of that budget, so the problem involved choosing what information to query as well as what model to train.</p>
+    <p>Logistic regression obtained the highest competition score among the models I evaluated, with a score of <strong>0.6934</strong> at a total privacy expenditure of ε = 1.85 under the competition’s scoring rules. A separate heart-disease experiment compared private and non-private decision trees in a fixed train–test split. The <a href="https://github.com/Mrezamaleki/secure-machine-learning-course-project">project repository</a> documents the results, methods, and limits of the comparison.</p>
+  </section>
+
+  <section class="research-topic" aria-labelledby="engineering">
+    <h2 id="engineering">Earlier engineering research</h2>
+    <p class="research-question">How can a wireless power system keep delivering energy as its receiver moves?</p>
+    <p>In my master’s research at the University of Tehran, supervised by Prof. Shahin Jafarabadi Ashtiani, I modeled and optimized inductive wireless power and data transfer. A moving receiver can lose power as it passes between adjacent transmitter coils. In our <a href="{{ '/publications/2024-01-01-overlapped-resonators-wireless-power-transfer/' | relative_url }}">overlapped-resonator study</a>, overlapping coil arrays reduced these weak spots. The reported prototype showed at most <strong>10% variation in delivered power</strong>, compared with about 50% for the non-overlapping setup.</p>
+    <p>I also contributed to the design and evaluation of Class-E/D amplifiers, coils, and rectifiers for a deep-brain-stimulator project. Earlier, at Isfahan University of Technology, I studied digitally controlled oscillators for my capstone and designed and simulated an X-band microwave amplifier as an elective project, both under Prof. Abolghasem Zeidaabadi Nezhad.</p>
+  </section>
+</main>
