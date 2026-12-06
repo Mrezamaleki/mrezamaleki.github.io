@@ -6,6 +6,14 @@
    TYPOGRAPHY
    ========================================================================== */
 
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 /* Used to set the size for <em> */
 $doc-font-size              : 16;
 
@@ -15,7 +23,7 @@ $indent-var                 : 1.3em;
 
 /* System typefaces */
 $serif                      : Palatino, "Palatino Linotype", "Book Antiqua", "TeX Gyre Pagella", "P052", Georgia, serif;
-$sans-serif                 : "Helvetica Neue", Helvetica, Arial, sans-serif;
+$sans-serif                 : "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
 $monospace                  : Monaco, Consolas, "Lucida Console", monospace;
 
 /* Sans serif typefaces */

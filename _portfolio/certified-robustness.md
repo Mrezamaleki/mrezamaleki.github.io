@@ -8,4 +8,4 @@ Developed sparse SOCP verification using selective McCormick lifting and local S
 
 CoRe-CROWN combines a Dual-CROWN training objective with sparse SOCP-derived regularization and influence-based block selection.
 
-See [Research and Selected Projects](/portfolio/) for methods and benchmark conditions, and [Publications](/publications/) for published cascading and ensemble work.
+See [Research and Selected Projects](/portfolio/) for methods and benchmark conditions, and [Papers](/papers/) for published cascading and ensemble work.

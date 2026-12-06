@@ -6,7 +6,7 @@ excerpt: "A model-agnostic cascade that certifies neural networks by assigning s
 permalink: /papers/crv/
 author_profile: false
 header:
-  image: papers/crv/verification-bounds.webp
+  image: papers/crv/decision-regions.webp
 ---
 
 {% assign crv_paper = site.publications | where: "project_url", page.url | first %}
@@ -14,7 +14,7 @@ header:
 
 <main id="main" class="crv-page" aria-labelledby="crv-title">
   <nav class="crv-nav" aria-label="Paper project">
-    <a class="crv-back" href="{{ '/publications/' | relative_url }}"><span aria-hidden="true">←</span> All papers</a>
+    <a class="crv-back" href="{{ '/papers/' | relative_url }}"><span aria-hidden="true">←</span> All papers</a>
     <div class="crv-nav__sections">
       <a href="#method">Method</a>
       <a href="#results">Results</a>
@@ -32,17 +32,17 @@ header:
         <a class="crv-action crv-action--primary" href="{{ crv_paper.paperurl | escape }}">Read PDF <span aria-hidden="true">↗</span></a>
         <a class="crv-action" href="{{ crv_publisher.url | escape }}">IEEE Xplore <span aria-hidden="true">↗</span></a>
       </div>
-    <p class="crv-authors">Mohammadreza Maleki<sup>1</sup>, Rushendra Sidibomma<sup>2</sup>, Arman Adibi<sup>3</sup>, Reza Samavi<sup>1,4</sup></p>
-      <p class="crv-affiliations"><sup>1</sup> Toronto Metropolitan University<br><sup>2</sup> University of Minnesota Twin Cities<br><sup>3</sup> Augusta University &nbsp; <sup>4</sup> Vector Institute</p>
-      </div>
-    <figure class="crv-bound">
-      <img src="{{ '/images/papers/crv/verification-bounds.webp' | relative_url }}" width="1216" height="840" alt="Schematic of two verifier bounds around the same set of reachable predictions. The coarse bound crosses a class boundary. The tighter bound stays within the original class.">
-      <ul class="crv-bound__legend" aria-label="Diagram legend">
-        <li><span class="crv-swatch crv-swatch--coarse" aria-hidden="true"></span>Coarse bound</li>
-        <li><span class="crv-swatch crv-swatch--tight" aria-hidden="true"></span>Tighter bound</li>
-        <li><span class="crv-swatch crv-swatch--outputs" aria-hidden="true"></span>Reachable outputs</li>
+      <p class="crv-authors">Mohammadreza Maleki<sup>1</sup>, Rushendra Sidibomma<sup>2</sup>, Arman Adibi<sup>3</sup>, Reza Samavi<sup>1,4</sup></p>
+      <ul class="crv-affiliations" aria-label="Author affiliations">
+        <li><sup>1</sup> Toronto Metropolitan University</li>
+        <li><sup>2</sup> University of Minnesota Twin Cities</li>
+        <li><sup>3</sup> Augusta University</li>
+        <li><sup>4</sup> Vector Institute</li>
       </ul>
-      <figcaption>Both bounds cover the reachable outputs. Only the tighter bound lies entirely inside the original class, so it can certify this example.</figcaption>
+    </div>
+    <figure class="crv-bound">
+      <img src="{{ '/images/papers/crv/decision-regions.webp' | relative_url }}" width="928" height="649" fetchpriority="high" alt="Decision regions for a handwritten digit classifier. A star represents the reachable outputs, and three verifier bounds enclose it.">
+      <figcaption>The broad bound V<sub>1</sub> crosses a class boundary and leaves robustness unresolved. The tighter bounds V<sub>2</sub> and V<sub>3</sub> lie entirely in class 8 and certify the input.</figcaption>
     </figure>
   </header>
 
@@ -55,16 +55,16 @@ header:
     <figure class="crv-digits">
       <div class="crv-digits__pair">
         <div>
-          <img src="{{ '/images/research/defense-original-eight.png' | relative_url }}" width="243" height="193" loading="lazy" alt="Original handwritten digit 8">
-          <span>Prediction: 8</span>
+          <img src="{{ '/images/papers/crv/original-digit.webp' | relative_url }}" width="192" height="192" loading="lazy" alt="Original image of a handwritten 8">
+          <span>Original · class 8</span>
         </div>
         <span class="crv-digits__arrow" aria-hidden="true">→</span>
         <div>
-          <img src="{{ '/images/research/defense-perturbed-eight.png' | relative_url }}" width="170" height="186" loading="lazy" alt="Perturbed image of the same handwritten 8">
-          <span>Prediction: 3</span>
+          <img src="{{ '/images/papers/crv/perturbed-digit.webp' | relative_url }}" width="192" height="192" loading="lazy" alt="Perturbed image of the same handwritten 8">
+          <span>Perturbed · class 3</span>
         </div>
       </div>
-      <figcaption>Illustration from Mohammadreza Maleki’s defense. The two images look similar, yet the model assigns different labels.</figcaption>
+      <figcaption>The perturbation changes the predicted class while preserving the appearance of the handwritten digit.</figcaption>
     </figure>
   </section>
 
