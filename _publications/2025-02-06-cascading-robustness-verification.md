@@ -6,6 +6,7 @@ authors:
   - "R. Sidibomma"
   - "A. Adibi"
   - "R. Samavi"
+project_url: /papers/crv/
 paper_links:
   - label: "Publisher"
     url: "https://ieeexplore.ieee.org/document/11691859"

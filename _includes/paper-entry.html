@@ -17,6 +17,9 @@
   {% endif %}
   <p class="paper-entry__meta">
     <em>{{ entry.venue | escape }}</em>
+    {% if entry.project_url %}
+      <a href="{{ entry.project_url | relative_url }}" aria-label="Website: {{ entry.title | escape }}">[Website]</a>
+    {% endif %}
     {% if entry.paperurl %}
       <a href="{{ entry.paperurl | escape }}" aria-label="PDF: {{ entry.title | escape }}">[PDF]</a>
     {% endif %}

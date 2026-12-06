@@ -1,0 +1,157 @@
+---
+layout: default
+title: "Cascading Robustness Verification"
+description: "Cascading Robustness Verification certifies neural networks by running fast verifiers first and reserving tighter checks for unresolved inputs. IEEE SaTML 2026."
+excerpt: "A model-agnostic cascade that certifies neural networks by assigning stronger verification only to unresolved inputs."
+permalink: /papers/crv/
+author_profile: false
+header:
+  image: papers/crv/verification-bounds.webp
+---
+
+{% assign crv_paper = site.publications | where: "project_url", page.url | first %}
+{% assign crv_publisher = crv_paper.paper_links | where: "label", "Publisher" | first %}
+
+<main id="main" class="crv-page" aria-labelledby="crv-title">
+  <nav class="crv-nav" aria-label="Paper project">
+    <a class="crv-back" href="{{ '/publications/' | relative_url }}"><span aria-hidden="true">←</span> All papers</a>
+    <div class="crv-nav__sections">
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
+    </div>
+  </nav>
+
+  <header class="crv-hero">
+    <div class="crv-hero__intro">
+      <p class="crv-venue">IEEE SaTML 2026</p>
+      <h1 id="crv-title">Cascading Robustness Verification</h1>
+      <p class="crv-subtitle">Toward Efficient Model-Agnostic Certification</p>
+      <p class="crv-hero__summary">Start with a fast robustness check and run more expensive checks only for inputs that remain unresolved.</p>
+      <p class="crv-authors">Mohammadreza Maleki<sup>1</sup>, Rushendra Sidibomma<sup>2</sup>, Arman Adibi<sup>3</sup>, Reza Samavi<sup>1,4</sup></p>
+      <p class="crv-affiliations"><sup>1</sup> Toronto Metropolitan University<br><sup>2</sup> University of Minnesota Twin Cities<br><sup>3</sup> Augusta University &nbsp; <sup>4</sup> Vector Institute</p>
+      <div class="crv-actions">
+        <a class="crv-action crv-action--primary" href="{{ crv_paper.paperurl | escape }}">Read PDF <span aria-hidden="true">↗</span></a>
+        <a class="crv-action" href="{{ crv_publisher.url | escape }}">IEEE Xplore <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <figure class="crv-bound">
+      <img src="{{ '/images/papers/crv/verification-bounds.webp' | relative_url }}" width="1216" height="840" alt="Schematic of two verifier bounds around the same set of reachable predictions. The coarse bound crosses a class boundary. The tighter bound stays within the original class.">
+      <ul class="crv-bound__legend" aria-label="Diagram legend">
+        <li><span class="crv-swatch crv-swatch--coarse" aria-hidden="true"></span>Coarse bound</li>
+        <li><span class="crv-swatch crv-swatch--tight" aria-hidden="true"></span>Tighter bound</li>
+        <li><span class="crv-swatch crv-swatch--outputs" aria-hidden="true"></span>Reachable outputs</li>
+      </ul>
+      <figcaption>Both bounds cover the reachable outputs. Only the tighter bound lies entirely inside the original class, so it can certify this example.</figcaption>
+    </figure>
+  </header>
+
+  <section class="crv-overview" aria-labelledby="crv-question">
+    <div class="crv-overview__copy">
+      <h2 id="crv-question">What does a robustness certificate prove?</h2>
+      <p>For a given input, a certificate proves that the predicted class stays the same for every perturbation within a specified budget. To establish this guarantee, a verifier bounds the set of possible model outputs. A fast bound can be too coarse to decide, even when the input is robust.</p>
+      <p>CRV checks the same trained network with a sequence of sound verifiers. It keeps a certificate from any stage and uses the next stage only when the current one cannot decide. The method applies after training and does not depend on how the network was trained.</p>
+    </div>
+    <figure class="crv-digits">
+      <div class="crv-digits__pair">
+        <div>
+          <img src="{{ '/images/research/defense-original-eight.png' | relative_url }}" width="243" height="193" loading="lazy" alt="Original handwritten digit 8">
+          <span>Prediction: 8</span>
+        </div>
+        <span class="crv-digits__arrow" aria-hidden="true">→</span>
+        <div>
+          <img src="{{ '/images/research/defense-perturbed-eight.png' | relative_url }}" width="170" height="186" loading="lazy" alt="Perturbed image of the same handwritten 8">
+          <span>Prediction: 3</span>
+        </div>
+      </div>
+      <figcaption>Illustration from Mohammadreza Maleki’s defense. The two images look similar, yet the model assigns different labels.</figcaption>
+    </figure>
+  </section>
+
+  <section class="crv-section" aria-labelledby="method">
+    <h2 id="method">How the cascade works</h2>
+    <p class="crv-section__lead">The reported experiments begin with a linear-programming verifier and escalate unresolved inputs to a semidefinite-programming verifier. Within an expensive stage, stepwise relaxation tries progressively tighter bounds and stops as soon as one proves robustness.</p>
+
+    <div class="crv-demo" data-crv-demo>
+      <div class="crv-demo__controls">
+        <h3>Follow one input</h3>
+        <div class="crv-case-picker" role="group" aria-label="Illustrative outcomes">
+          <button type="button" data-case="early" aria-pressed="false">Fast check succeeds</button>
+          <button type="button" data-case="stronger" aria-pressed="true">Stronger check succeeds</button>
+          <button type="button" data-case="unresolved" aria-pressed="false">Both checks are inconclusive</button>
+        </div>
+        <noscript><p>The example below shows an input certified by the stronger check.</p></noscript>
+      </div>
+      <div class="crv-demo__display">
+        <ol class="crv-route" aria-label="Verification stages">
+          <li class="crv-stage" data-stage="fast" data-state="pending">
+            <span class="crv-stage__name">Fast verifier</span>
+            <strong class="crv-stage__status">Inconclusive</strong>
+          </li>
+          <li class="crv-stage" data-stage="stronger" data-state="certified">
+            <span class="crv-stage__name">Stronger verifier</span>
+            <strong class="crv-stage__status">Certified</strong>
+          </li>
+        </ol>
+        <p class="crv-demo__outcome" aria-live="polite" aria-atomic="true">The fast bound cannot certify this input. The tighter bound proves robustness.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="crv-section crv-results" aria-labelledby="results">
+    <div class="crv-results__intro">
+      <h2 id="results">Verification time on MNIST</h2>
+      <p>The comparison uses LP-NN on MNIST at an ℓ<sub>∞</sub> perturbation budget of ε = 0.10.</p>
+      <dl class="crv-metrics">
+        <div>
+          <dt>Less average verification time with CRV-FSR versus SDP-cert</dt>
+          <dd>89.5%</dd>
+        </div>
+        <div>
+          <dt>Certified robust accuracy for all four methods</dt>
+          <dd>88%</dd>
+        </div>
+      </dl>
+      <p class="crv-results__note">LP-NN is the network trained with an LP-based robustness objective. Runtime is averaged per input. Values are from Table II of the paper.</p>
+    </div>
+    <figure class="crv-runtime">
+      <figcaption>Average verification time per input</figcaption>
+      <ul class="crv-runtime__rows">
+        <li style="--bar-size: 100%">
+          <div class="crv-runtime__label"><span>SDP-cert</span><strong>328.98 min</strong></div>
+          <div class="crv-runtime__track" aria-hidden="true"><span></span></div>
+        </li>
+        <li style="--bar-size: 18%">
+          <div class="crv-runtime__label"><span>CRV</span><strong>59.22 min</strong></div>
+          <div class="crv-runtime__track" aria-hidden="true"><span></span></div>
+        </li>
+        <li style="--bar-size: 12.66%">
+          <div class="crv-runtime__label"><span>CRV with stepwise relaxation</span><strong>41.66 min</strong></div>
+          <div class="crv-runtime__track" aria-hidden="true"><span></span></div>
+        </li>
+        <li class="crv-runtime__result" style="--bar-size: 10.50%">
+          <div class="crv-runtime__label"><span>CRV with fast stepwise relaxation</span><strong>34.55 min</strong></div>
+          <div class="crv-runtime__track" aria-hidden="true"><span></span></div>
+        </li>
+      </ul>
+    </figure>
+  </section>
+
+  <section class="crv-section crv-citation" aria-labelledby="citation">
+    <div class="crv-citation__heading">
+      <h2 id="citation">Citation</h2>
+      <button class="crv-copy" type="button" hidden>Copy BibTeX</button>
+    </div>
+    <p class="crv-copy-feedback" role="status"></p>
+    <pre><code id="crv-bibtex">@inproceedings{maleki2026cascading,
+  author    = {Maleki, Mohammadreza and Sidibomma, Rushendra and Adibi, Arman and Samavi, Reza},
+  title     = {Cascading Robustness Verification: Toward Efficient Model-Agnostic Certification},
+  booktitle = {2026 IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)},
+  year      = {2026},
+  pages     = {353--367},
+  doi       = {10.1109/SaTML68715.2026.00027}
+}</code></pre>
+  </section>
+</main>
+
+<script type="module" src="{{ '/assets/js/crv.js' | relative_url }}"></script>
