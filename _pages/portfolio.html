@@ -38,23 +38,23 @@ author_profile: false
     </figure>
 
     <h3>Building tighter certificates</h3>
-    <p>Verification involves bounding the model’s scores over the entire set of allowed inputs. Linear programming is relatively fast but can miss interactions between neurons. Semidefinite programming models more of these interactions, typically at a higher cost. Our <a href="{{ '/publications/2026-10-12-sparse-socp-robustness/' | relative_url }}">sparse second-order cone relaxation</a> adds constraints for selected pairs of variables, giving the verifier more information without building the full semidefinite model.</p>
+    <p>Verification involves bounding the model’s scores over the entire set of allowed inputs. Linear programming is relatively fast but can miss interactions between neurons. Semidefinite programming models more of these interactions, typically at a higher cost. Our sparse second-order cone relaxation adds constraints for selected pairs of variables, giving the verifier more information without building the full semidefinite model.</p>
 
     <h3>Spending more computation on difficult cases</h3>
-    <p>Many inputs can be certified with an inexpensive check. <a href="{{ '/publications/2025-02-06-cascading-robustness-verification/' | relative_url }}">Cascading Robustness Verification</a> applies stronger verifiers only to inputs the fast stages leave unresolved. Our class-wise extension, CORE, escalates only for competing classes that remain possible under the current bounds. On the reported fully connected MNIST benchmark, CORE matched the evaluated semidefinite verifier’s certified robust accuracy with up to <strong>86.30% lower average verification time</strong>.</p>
+    <p>Many inputs can be certified with an inexpensive check. Cascading Robustness Verification applies stronger verifiers only to inputs the fast stages leave unresolved. Our class-wise extension, CORE, escalates only for competing classes that remain possible under the current bounds. On the reported fully connected MNIST benchmark, CORE matched the evaluated semidefinite verifier’s certified robust accuracy with up to <strong>86.30% lower average verification time</strong>.</p>
 
     <h3>Training models that are easier to certify</h3>
     <p>Verification tells us what a trained network already guarantees. Certified training changes the network itself by incorporating a worst-case bound into its training objective. In CoRe-CROWN, we combine a differentiable Dual-CROWN bound with a sparse, second-order cone regularizer that targets selected unstable units. We evaluate how this affects clean accuracy, accuracy under attacks, and certified accuracy.</p>
 
     <h3>Certifying an ensemble</h3>
-    <p><a href="{{ '/publications/2025-05-01-cear-certified-ensemble-adversarial-robustness/' | relative_url }}">CEAR</a> combines the class probabilities from multiple models. One aggregation rule limits the influence of unusually different predictions, while another gives more weight to models that performed well on perturbed validation data. Randomized smoothing then certifies a radius around each input within which the smoothed ensemble’s prediction stays fixed, when a certificate can be established. We evaluated the method on MNIST, CIFAR-10, and Tiny ImageNet.</p>
+    <p>CEAR combines the class probabilities from multiple models. One aggregation rule limits the influence of unusually different predictions, while another gives more weight to models that performed well on perturbed validation data. Randomized smoothing then certifies a radius around each input within which the smoothed ensemble’s prediction stays fixed, when a certificate can be established. We evaluated the method on MNIST, CIFAR-10, and Tiny ImageNet.</p>
   </section>
 
   <section class="research-topic" aria-labelledby="change-detection">
     <h2 id="change-detection">Sequential change detection</h2>
     <p class="research-question">How quickly can we detect that incoming data have changed without raising too many false alarms?</p>
     <p>Imagine watching a stream of images that initially contains cats and later starts showing dogs. A single ambiguous image may tell us little. A sustained pattern is more informative. The goal is to detect the change soon after it occurs while rarely raising an alarm before it happens. Classical likelihood-ratio methods require probability models for both regimes. In our setting, we start with reference samples from each regime.</p>
-    <p>In <a href="{{ '/publications/2026-10-08-diffusion-integrated-change-detection/' | relative_url }}">DI-SCUSUM</a>, we turn each reference set into a smooth distribution by placing a Gaussian around each sample. From these distributions we compute scores, which describe how the log density changes locally. We combine evidence across smoothing scales and accumulate it over time using CUSUM. The scores are available in closed form, so the method requires no trained score network.</p>
+    <p>In DI-SCUSUM, we turn each reference set into a smooth distribution by placing a Gaussian around each sample. From these distributions we compute scores, which describe how the log density changes locally. We combine evidence across smoothing scales and accumulate it over time using CUSUM. The scores are available in closed form, so the method requires no trained score network.</p>
 
     <figure class="research-figure">
       <ol class="research-flow" aria-label="How DI-SCUSUM processes observations">
@@ -85,7 +85,7 @@ author_profile: false
   <section class="research-topic" aria-labelledby="engineering">
     <h2 id="engineering">Earlier engineering research</h2>
     <p class="research-question">How can a wireless power system keep delivering energy as its receiver moves?</p>
-    <p>In my master’s research at the University of Tehran, supervised by Prof. Shahin Jafarabadi Ashtiani, I modeled and optimized inductive wireless power and data transfer. A moving receiver can lose power as it passes between adjacent transmitter coils. In our <a href="{{ '/publications/2024-01-01-overlapped-resonators-wireless-power-transfer/' | relative_url }}">overlapped-resonator study</a>, overlapping coil arrays reduced these weak spots. The reported prototype showed at most <strong>10% variation in delivered power</strong>, compared with about 50% for the non-overlapping setup.</p>
+    <p>In my master’s research at the University of Tehran, supervised by Prof. Shahin Jafarabadi Ashtiani, I modeled and optimized inductive wireless power and data transfer. A moving receiver can lose power as it passes between adjacent transmitter coils. In our overlapped-resonator study, overlapping coil arrays reduced these weak spots. The reported prototype showed at most <strong>10% variation in delivered power</strong>, compared with about 50% for the non-overlapping setup.</p>
     <p>I also contributed to the design and evaluation of Class-E/D amplifiers, coils, and rectifiers for a deep-brain-stimulator project. Earlier, at Isfahan University of Technology, I studied digitally controlled oscillators for my capstone and designed and simulated an X-band microwave amplifier as an elective project, both under Prof. Abolghasem Zeidaabadi Nezhad.</p>
   </section>
 </main>

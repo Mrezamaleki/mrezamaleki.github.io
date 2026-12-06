@@ -15,8 +15,8 @@ I am a postdoctoral fellow in the [Trustworthy AI Research Lab (TAILab)](https:/
 - I joined **ParagraphAI** as Head of Product & Data in **June 2026**.
 - I began my **postdoctoral fellowship** at Toronto Metropolitan University’s Trustworthy AI Research Lab in **June 2026**.
 - I completed my **Ph.D. in Computer Systems Engineering** at Toronto Metropolitan University in **May 2026**.
-- Our paper [CEAR: Certified Ensemble Adversarial Robustness in DNNs](/publications/2025-05-01-cear-certified-ensemble-adversarial-robustness/) was published at **Canadian AI 2026**.
-- Our paper on [cascading robustness verification](/publications/2025-02-06-cascading-robustness-verification/) was accepted at **IEEE SaTML 2026**.
+- Our paper CEAR: Certified Ensemble Adversarial Robustness in DNNs was published at **Canadian AI 2026**.
+- Our paper on cascading robustness verification was accepted at **IEEE SaTML 2026**.
 {% endcapture %}
 
 {% capture home_teaching %}

@@ -18,7 +18,7 @@
   <p class="paper-entry__meta">
     <em>{{ entry.venue | escape }}</em>
     {% if entry.paperurl %}
-      <a href="{{ entry.paperurl | escape }}" aria-label="PDF: {{ entry.title | escape }}">[pdf]</a>
+      <a href="{{ entry.paperurl | escape }}" aria-label="PDF: {{ entry.title | escape }}">[PDF]</a>
     {% endif %}
     {% for resource in entry.paper_links %}
       <a href="{{ resource.url | escape }}" aria-label="{{ resource.label | escape }}: {{ entry.title | escape }}">[{{ resource.label | escape }}]</a>

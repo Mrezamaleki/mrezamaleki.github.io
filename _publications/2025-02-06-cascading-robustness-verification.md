@@ -7,8 +7,8 @@ authors:
   - "A. Adibi"
   - "R. Samavi"
 paper_links:
-  - label: "arXiv"
-    url: "https://arxiv.org/abs/2602.04236"
+  - label: "Publisher"
+    url: "https://ieeexplore.ieee.org/document/11691859"
 year: 2026
 category: conferences
 excerpt: "A staged, model-agnostic verification framework that applies stronger certifiers only when cheaper methods cannot certify an input."

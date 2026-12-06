@@ -7,7 +7,7 @@ authors:
   - "H. Karimi"
   - "R. Samavi"
 paper_links:
-  - label: "proceedings"
+  - label: "Publisher"
     url: "https://proceedings.mlr.press/v318/sadig26a.html"
 year: 2026
 category: conferences

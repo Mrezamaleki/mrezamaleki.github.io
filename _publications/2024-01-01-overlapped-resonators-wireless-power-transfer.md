@@ -7,8 +7,8 @@ authors:
   - "M. Maleki"
   - "S. Jafarabadi Ashtiani"
 paper_links:
-  - label: "journal"
-    url: "https://doi.org/10.3390/electronics11081204"
+  - label: "Publisher"
+    url: "https://www.mdpi.com/2079-9292/11/8/1204"
 year: 2022
 category: manuscripts
 excerpt: "Overlapping transmitter-coil arrays reduce power gaps as a receiver moves across a wireless-power surface."
