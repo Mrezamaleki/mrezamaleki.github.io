@@ -43,6 +43,11 @@ author_profile: false
     <h3>Spending more computation on difficult cases</h3>
     <p>Many inputs can be certified with an inexpensive check. Cascading Robustness Verification applies stronger verifiers only to inputs the fast stages leave unresolved. Our class-wise extension, CORE, escalates only for competing classes that remain possible under the current bounds. On the reported fully connected MNIST benchmark, CORE matched the evaluated semidefinite verifier’s certified robust accuracy with up to <strong>86.30% lower average verification time</strong>.</p>
 
+    <figure class="research-figure research-figure--image">
+      <img src="{{ '/images/research/verification-cascade.webp' | relative_url }}" width="1015" height="442" loading="lazy" decoding="async" alt="A fast verifier can issue a certificate or pass an unresolved case to a stronger verifier. The stronger verifier can certify the case or leave it unresolved.">
+      <figcaption>The cascade stops when a stage certifies the input. Cases that remain unresolved move to the next stage if one is available.</figcaption>
+    </figure>
+
     <h3>Training models that are easier to certify</h3>
     <p>Verification tells us what a trained network already guarantees. Certified training changes the network itself by incorporating a worst-case bound into its training objective. In CoRe-CROWN, we combine a differentiable Dual-CROWN bound with a sparse, second-order cone regularizer that targets selected unstable units. We evaluate how this affects clean accuracy, accuracy under attacks, and certified accuracy.</p>
 
@@ -56,13 +61,9 @@ author_profile: false
     <p>Imagine watching a stream of images that initially contains cats and later starts showing dogs. A single ambiguous image may tell us little. A sustained pattern is more informative. The goal is to detect the change soon after it occurs while rarely raising an alarm before it happens. Classical likelihood-ratio methods require probability models for both regimes. In our setting, we start with reference samples from each regime.</p>
     <p>In DI-SCUSUM, we turn each reference set into a smooth distribution by placing a Gaussian around each sample. From these distributions we compute scores, which describe how the log density changes locally. We combine evidence across smoothing scales and accumulate it over time using CUSUM. The scores are available in closed form, so the method requires no trained score network.</p>
 
-    <figure class="research-figure">
-      <ol class="research-flow" aria-label="How DI-SCUSUM processes observations">
-        <li><strong>Model each regime</strong><span>Smooth its reference samples at several scales.</span></li>
-        <li><strong>Compare the scores</strong><span>Measure how strongly each new observation supports a change.</span></li>
-        <li><strong>Accumulate evidence</strong><span>Signal a change when the running statistic crosses a threshold.</span></li>
-      </ol>
-      <figcaption>Evidence from each observation may be weak. Evidence that persists across observations can trigger an alarm.</figcaption>
+    <figure class="research-figure research-figure--image">
+      <img src="{{ '/images/research/change-detection-schematic.webp' | relative_url }}" width="1015" height="536" loading="lazy" decoding="async" alt="Illustrative detection statistic fluctuates before the change, then rises and crosses the alarm threshold after the change.">
+      <figcaption>Illustrative detector trace. The gap between the start of the change and the alarm is the detection delay.</figcaption>
     </figure>
 
     <p>We analyze false alarms and detection delay under the fitted empirical models. In one calibrated Gaussian experiment with unequal variances across directions, DI-SCUSUM reduced detection delay by about <strong>91%</strong> relative to single-scale score-based CUSUM at comparable false-alarm levels. We also evaluated the method on MNIST and Oxford-IIIT Pet. This is joint work with Arman Adibi, Sanjeev Kulkarni, and H. Vincent Poor, with equal contribution from Arman and me.</p>
@@ -73,6 +74,11 @@ author_profile: false
     <p class="research-question">When do public ledger records provide enough evidence to verify an end-of-day report?</p>
     <p>A settlement report states what participating institutions owe or have transferred. A public ledger records transactions, but a verifier still has to determine which records belong to the institutions, transfers, and reporting period in question. For example, a transfer for the expected amount provides stronger evidence when it can also be linked to the correct institution and settlement day.</p>
     <p>In my <a href="{{ '/experience/' | relative_url }}#industry-research">Mitacs Accelerate project</a> with Toronto Metropolitan University and jamais51 Technologies, I study the conditions under which an independent verifier can confirm a reported balance or transfer, identify a discrepancy, or withhold a verdict when the evidence is incomplete. The project includes evaluating these distinctions using archived blockchain test-network data and controlled reporting errors.</p>
+
+    <figure class="research-figure research-figure--image">
+      <img src="{{ '/images/research/settlement-evidence-outcomes.webp' | relative_url }}" width="1015" height="514" loading="lazy" decoding="async" alt="An independent verifier uses a settlement report and public ledger records to confirm the claim, identify a discrepancy, or find that evidence is insufficient.">
+      <figcaption>An independent verifier can confirm the claim, report a discrepancy, or withhold a verdict if the available records are insufficient.</figcaption>
+    </figure>
   </section>
 
   <section class="research-topic" aria-labelledby="privacy">
@@ -80,12 +86,22 @@ author_profile: false
     <p class="research-question">Can a model learn useful predictions when it only has access to noisy estimates of its training labels?</p>
     <p>In a Secure Machine Learning course project for the UN PET Lab hackathon, the target labels were hidden. I used SmartNoise to query the data under a privacy budget and trained models from the approximate labels. Each query consumed part of that budget, so the problem involved choosing what information to query as well as what model to train.</p>
     <p>Logistic regression obtained the highest competition score among the models I evaluated, with a score of <strong>0.6934</strong> at a total privacy expenditure of ε = 1.85 under the competition’s scoring rules. A separate heart-disease experiment compared private and non-private decision trees in a fixed train–test split. The <a href="https://github.com/Mrezamaleki/secure-machine-learning-course-project">project repository</a> documents the results, methods, and limits of the comparison.</p>
+
+    <figure class="research-figure research-figure--image">
+      <img src="{{ '/images/research/privacy-decision-tree.webp' | relative_url }}" width="1015" height="500" loading="lazy" decoding="async" alt="Two decision trees in the heart-disease experiment had reported accuracies of 57 percent without privacy and 52 percent with differential privacy at epsilon 0.1.">
+      <figcaption>Reported accuracies from a single train–test split in the course project’s heart-disease experiment, using a non-private and a differentially private decision tree.</figcaption>
+    </figure>
   </section>
 
   <section class="research-topic" aria-labelledby="engineering">
     <h2 id="engineering">Earlier engineering research</h2>
     <p class="research-question">How can a wireless power system keep delivering energy as its receiver moves?</p>
     <p>In my master’s research at the University of Tehran, supervised by Prof. Shahin Jafarabadi Ashtiani, I modeled and optimized inductive wireless power and data transfer. A moving receiver can lose power as it passes between adjacent transmitter coils. In our overlapped-resonator study, overlapping coil arrays reduced these weak spots. The reported prototype showed at most <strong>10% variation in delivered power</strong>, compared with about 50% for the non-overlapping setup.</p>
+    <figure class="research-figure research-figure--image">
+      <img src="{{ '/images/research/wireless-power-coil-overlap.webp' | relative_url }}" width="1015" height="504" loading="lazy" decoding="async" alt="A receiver follows a path across two offset arrays of four transmitter coils. The coils of the second array overlap the gaps between coils in the first.">
+      <figcaption>Schematic plan view. Offsetting the two transmitter arrays helps cover weak spots along the receiver’s path.</figcaption>
+    </figure>
+
     <p>I also contributed to the design and evaluation of Class-E/D amplifiers, coils, and rectifiers for a deep-brain-stimulator project. Earlier, at Isfahan University of Technology, I studied digitally controlled oscillators for my capstone and designed and simulated an X-band microwave amplifier as an elective project, both under Prof. Abolghasem Zeidaabadi Nezhad.</p>
   </section>
 </main>

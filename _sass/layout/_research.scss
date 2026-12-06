@@ -84,8 +84,18 @@
   }
 }
 
-.research-example,
-.research-flow {
+.research-figure--image {
+  max-width: 42rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.3rem;
+  }
+}
+
+.research-example {
   display: grid;
   gap: 0.65rem;
 
@@ -117,40 +127,14 @@
   border-radius: 0.35rem;
   background: color-mix(in srgb, var(--site-accent) 5%, var(--global-bg-color));
 
+  @include breakpoint($small) {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+  }
+
   img {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 0.2rem;
-  }
-}
-
-.research-flow {
-  margin: 0;
-  padding-inline-start: 1.5rem;
-
-  li {
-    margin: 0;
-    padding-inline-end: 0.5rem;
-
-    &::marker {
-      color: var(--site-accent);
-      font-weight: 600;
-    }
-  }
-
-  @include breakpoint($small) {
-    padding-inline-start: 0;
-    list-style-position: inside;
-
-    li {
-      padding: 0.6rem;
-      border-radius: 0.35rem;
-      background: color-mix(in srgb, var(--site-accent) 5%, var(--global-bg-color));
-    }
-
-    strong {
-      display: inline;
-    }
   }
 }
