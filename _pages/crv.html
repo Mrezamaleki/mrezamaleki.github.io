@@ -11,6 +11,7 @@ header:
 
 {% assign crv_paper = site.publications | where: "project_url", page.url | first %}
 {% assign crv_publisher = crv_paper.paper_links | where: "label", "Publisher" | first %}
+{% assign crv_code = crv_paper.paper_links | where: "label", "Code" | first %}
 
 <main id="main" class="crv-page" aria-labelledby="crv-title">
   <nav class="crv-nav" aria-label="Paper project">
@@ -31,6 +32,9 @@ header:
       <div class="crv-actions">
         <a class="crv-action crv-action--primary" href="{{ crv_paper.paperurl | escape }}">Read PDF <span aria-hidden="true">↗</span></a>
         <a class="crv-action" href="{{ crv_publisher.url | escape }}">IEEE Xplore <span aria-hidden="true">↗</span></a>
+        {% if crv_code %}
+          <a class="crv-action" href="{{ crv_code.url | escape }}" aria-label="Code on GitHub">Code <span aria-hidden="true">↗</span></a>
+        {% endif %}
       </div>
       <p class="crv-authors">Mohammadreza Maleki<sup>1</sup>, Rushendra Sidibomma<sup>2</sup>, Arman Adibi<sup>3</sup>, Reza Samavi<sup>1,4</sup></p>
       <ul class="crv-affiliations" aria-label="Author affiliations">
