@@ -40,10 +40,7 @@ header:
         <li><sup>4</sup> Vector Institute</li>
       </ul>
     </div>
-    <figure class="crv-bound">
-      <img src="{{ '/images/papers/crv/decision-regions.webp' | relative_url }}" width="928" height="649" fetchpriority="high" alt="Decision regions for a handwritten digit classifier. A star represents the reachable outputs, and three verifier bounds enclose it.">
-      <figcaption>The broad bound V<sub>1</sub> crosses a class boundary and leaves robustness unresolved. The tighter bounds V<sub>2</sub> and V<sub>3</sub> lie entirely in class 8 and certify the input.</figcaption>
-    </figure>
+    {% include crv-verifier-figure.html %}
   </header>
 
   <section class="crv-overview" aria-labelledby="crv-question">
@@ -154,4 +151,4 @@ header:
   </section>
 </main>
 
-<script type="module" src="{{ '/assets/js/crv.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/crv.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

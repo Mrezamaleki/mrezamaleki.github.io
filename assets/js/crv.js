@@ -1,3 +1,33 @@
+const comparison = document.querySelector("[data-crv-bounds]");
+if (comparison) {
+  const picker = comparison.querySelector(".crv-bound__picker");
+  const choices = picker.querySelectorAll("[data-bound-choice]");
+  const status = comparison.querySelector(".crv-bound__status");
+  const reason = comparison.querySelector(".crv-bound__reason");
+  const verdicts = {
+    all: [status.textContent, reason.textContent],
+    v1: ["Inconclusive", "The dashed bound extends into the hatched regions outside class 8. It cannot certify this input."],
+    v2: ["Certified robust", "The elliptical bound encloses all reachable outputs and stays within class 8."],
+    v3: ["Certified robust", "The polygonal bound encloses all reachable outputs and stays within class 8."],
+  };
+
+  picker.addEventListener("click", ({ target }) => {
+    const choice = target.closest("[data-bound-choice]");
+    if (!choice || choice.dataset.boundChoice === comparison.dataset.bound) return;
+
+    const verifier = choice.dataset.boundChoice;
+    const [headline, detail] = verdicts[verifier];
+    comparison.dataset.bound = verifier;
+    choices.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button === choice));
+    });
+    status.textContent = headline;
+    reason.textContent = detail;
+  });
+
+  picker.hidden = false;
+}
+
 const demo = document.querySelector("[data-crv-demo]");
 const examples = {
   early: {

@@ -1,0 +1,74 @@
+<figure class="crv-bound" data-crv-bounds data-bound="all">
+  <div class="crv-bound__picker" role="group" aria-label="Choose a verifier bound" hidden>
+    <button type="button" data-bound-choice="all" aria-pressed="true">Compare all</button>
+    <button type="button" data-bound-choice="v1" aria-label="Verifier V1" aria-pressed="false"><span class="crv-bound__swatch" aria-hidden="true"></span>V₁</button>
+    <button type="button" data-bound-choice="v2" aria-label="Verifier V2" aria-pressed="false"><span class="crv-bound__swatch" aria-hidden="true"></span>V₂</button>
+    <button type="button" data-bound-choice="v3" aria-label="Verifier V3" aria-pressed="false"><span class="crv-bound__swatch" aria-hidden="true"></span>V₃</button>
+  </div>
+  <svg class="crv-bound__plot" viewBox="294 60 618 533" width="618" height="533" role="img" aria-labelledby="crv-plot-title crv-plot-description">
+    <title id="crv-plot-title">Verifier bounds in the classifier’s output space</title>
+    <desc id="crv-plot-description">The star represents outputs reachable under the allowed perturbations. The shaded regions represent predicted classes. A bound certifies the input when it stays entirely in class 8.</desc>
+    <defs>
+      <path id="crv-class-eight" d="M698 81 C717 81 743 91 754 93
+        C762 111 750 126 738 143 C730 175 718 217 728 232
+        C742 252 773 264 784 285 C781 310 776 323 768 332
+        C753 330 740 345 738 355 C734 380 731 422 732 452
+        C724 467 696 471 672 476 C645 478 627 486 607 503
+        C582 521 555 532 532 522 C494 510 470 524 438 518
+        C430 504 420 495 406 480 C394 469 379 453 364 436
+        C364 425 367 416 366 406 C356 394 337 387 338 375
+        C340 354 361 342 376 332 C383 322 382 310 375 299
+        C362 278 344 263 318 247 C318 229 331 217 342 208
+        C358 198 380 196 392 186 C404 172 403 148 412 132
+        C423 118 446 112 454 116 C485 130 499 159 534 168
+        C562 161 608 151 640 132 C668 118 683 99 698 81 Z"/>
+      <ellipse id="crv-v1-bound" cx="565" cy="332" rx="252" ry="140" transform="rotate(-32 565 332)" vector-effect="non-scaling-stroke"/>
+      <clipPath id="crv-v1-interior">
+        <use href="#crv-v1-bound"/>
+      </clipPath>
+      <mask id="crv-outside-class-eight" maskUnits="userSpaceOnUse" x="294" y="60" width="618" height="533">
+        <rect x="294" y="60" width="618" height="533" fill="white"/>
+        <use href="#crv-class-eight" fill="black"/>
+      </mask>
+      <pattern id="crv-outside-hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(38)">
+        <path d="M0 0 V10" stroke="#42647a" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <rect x="294" y="60" width="618" height="533" fill="#e8e4e0"/>
+    <path d="M294 137 C333 140 358 164 381 192 L538 325 L545 509
+      C498 528 502 553 510 593 H294 Z" fill="#d7eaf0"/>
+    <path d="M508 509 L637 466 L912 330 V593 H510
+      C503 563 498 538 508 509 Z" fill="#e8edf1"/>
+    <path d="M765 60 H912 V418 C883 409 868 368 844 366
+      C803 377 782 355 767 334 L706 244 L735 122 Z" fill="#d8e1e6"/>
+    <path d="M767 334 C787 360 814 371 844 365 C874 361 885 398 912 406
+      V593 H875 C849 574 832 554 826 534 C821 508 818 484 802 464
+      C762 440 745 399 767 334 Z" fill="#edf0d6"/>
+    <use href="#crv-class-eight" fill="#f6dfc6" stroke="#dfb995" stroke-width="1.5"/>
+    <rect class="crv-bound__outside" x="294" y="60" width="618" height="533"
+      clip-path="url(#crv-v1-interior)" mask="url(#crv-outside-class-eight)" fill="url(#crv-outside-hatch)"/>
+    <path d="M565 186 L595 282 H693 L615 341 L645 439 L565 377 L486 439
+      L516 341 L438 282 H535 Z" fill="#ce7545"/>
+    <g class="crv-bound__layer crv-bound__layer--v1">
+      <use class="crv-bound__outline" href="#crv-v1-bound" stroke-dasharray="6 4"/>
+      <text class="crv-bound__label" x="752" y="199">V₁</text>
+    </g>
+    <g class="crv-bound__layer crv-bound__layer--v2">
+      <ellipse class="crv-bound__outline" cx="565" cy="324" rx="144" ry="154" vector-effect="non-scaling-stroke"/>
+      <text class="crv-bound__label" x="688" y="437">V₂</text>
+    </g>
+    <g class="crv-bound__layer crv-bound__layer--v3">
+      <path class="crv-bound__outline" d="M565 176 L700 278 L650 445 H483 L432 278 Z" vector-effect="non-scaling-stroke"/>
+      <text class="crv-bound__label" x="476" y="258">V₃</text>
+    </g>
+    <text class="crv-bound__class" x="666" y="130">Class 8</text>
+    <text class="crv-bound__class" x="577" y="555">Class 3</text>
+  </svg>
+  <figcaption>
+    <span class="crv-bound__key"><span aria-hidden="true">★</span> Reachable outputs</span>
+    <div class="crv-bound__verdict" role="status" aria-atomic="true">
+      <strong class="crv-bound__status">Two verifiers certify</strong>
+      <span class="crv-bound__reason">V₁ crosses a class boundary. V₂ and V₃ stay entirely in class 8.</span>
+    </div>
+  </figcaption>
+</figure>
