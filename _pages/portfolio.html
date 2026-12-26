@@ -70,15 +70,23 @@ author_profile: false
   </section>
 
   <section class="research-topic" aria-labelledby="settlement">
-    <h2 id="settlement">Independent verification of financial settlement reports</h2>
-    <p class="research-question">When do public ledger records provide enough evidence to verify an end-of-day report?</p>
-    <p>A settlement report states what participating institutions owe or have transferred. A public ledger records transactions, but a verifier still has to determine which records belong to the institutions, transfers, and reporting period in question. For example, a transfer for the expected amount provides stronger evidence when it can also be linked to the correct institution and settlement day.</p>
-    <p>In my <a href="{{ '/experience/' | relative_url }}#industry-research">Mitacs Accelerate project</a> with Toronto Metropolitan University and jamais51 Technologies, I study the conditions under which an independent verifier can confirm a reported balance or transfer, identify a discrepancy, or withhold a verdict when the evidence is incomplete. The project includes evaluating these distinctions using archived blockchain test-network data and controlled reporting errors.</p>
+    <h2 id="settlement">Adversarial robustness of financial settlement verifiers</h2>
+    <p class="research-question">When can financial settlement claims be verified under incomplete or inconsistent evidence?</p>
+    <p>Financial institutions rely on accurate records of transfers, obligations, and closing balances. Even when transactions are recorded on a public blockchain, incomplete observations or incorrectly attributed records can make a settlement report difficult to assess. In my <a href="{{ '/experience/' | relative_url }}#industry-research">Mitacs Accelerate project</a> with Toronto Metropolitan University and <a href="https://jamais51.ca/">jamais51 Technologies Inc.</a>, supervised by Prof. <a href="https://www.ee.torontomu.ca/~samavi/">Reza Samavi</a>, I study the mathematical foundations of independent verification for these distributed financial systems.</p>
+
+    <h3>Formal guarantees under partial evidence</h3>
+    <p>My research uses optimization and partial identification to characterize the range of settlement values consistent with validated evidence and accounting constraints. For example, if a report claims 100 units in payments over a settlement interval but the available receipts account for only 70 units, further evidence or justified constraints may be needed to establish the claim. The goal is to quantify the remaining uncertainty and determine when a discrepancy can be established with a mathematical guarantee under explicit assumptions.</p>
 
     <figure class="research-figure research-figure--image">
-      <img src="{{ '/images/research/settlement-evidence-outcomes.webp' | relative_url }}" width="1015" height="514" loading="lazy" decoding="async" alt="An independent verifier uses a settlement report and public ledger records to confirm the claim, identify a discrepancy, or find that evidence is insufficient.">
-      <figcaption>An independent verifier can confirm the claim, report a discrepancy, or withhold a verdict if the available records are insufficient.</figcaption>
+      <img src="{{ '/images/research/settlement-evidence-outcomes.webp' | relative_url }}" width="1015" height="514" loading="lazy" decoding="async" alt="Conceptual claim-level verification framework linking a settlement report and independently acquired ledger evidence to corroboration, contradiction, or insufficient evidence.">
+      <figcaption>The research framework distinguishes claims supported by all compatible histories, claims contradicted by all compatible histories, and claims that remain unresolved. Inconsistent evidence or assumptions are recorded separately.</figcaption>
     </figure>
+
+    <h3>Distributed data and adversarial evaluation</h3>
+    <p>The project uses public test networks, including Solana and Avalanche, as a setting for studying remote blockchain data acquisition and verification through read-only APIs. I am designing reproducible experiments with archived records and controlled variations in report accuracy and evidence availability. The evaluation will measure discrepancy detection, false alarms, unresolved cases, and the cost of acquiring sufficient evidence.</p>
+
+    <h3>Agent-based evidence acquisition</h3>
+    <p>A further research direction is to investigate how structured multi-agent systems can coordinate evidence collection and prioritize informative queries under resource and trust constraints. The objective is to improve verification efficiency while preserving the same mathematical requirements for a reliable conclusion.</p>
   </section>
 
   <section class="research-topic" aria-labelledby="privacy">
